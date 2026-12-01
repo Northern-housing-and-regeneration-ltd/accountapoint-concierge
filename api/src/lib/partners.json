@@ -12,6 +12,16 @@
       "status": "live"
     },
     {
+      "id": "breathe-hr",
+      "name": "Breathe HR",
+      "category": "hr",
+      "regulated": null,
+      "network": "Direct",
+      "summary": "HR software for small businesses: staff records, holidays, absence and documents in one place.",
+      "url": "https://www.breathehr.com/en-gb/sign-up?hrp=4CC0UNT4P10NT",
+      "status": "live"
+    },
+    {
       "id": "simply-business",
       "name": "Simply Business",
       "category": "insurance",

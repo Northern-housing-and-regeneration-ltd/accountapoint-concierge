@@ -7,7 +7,7 @@ import { getServices, formatPrice, loadPartners, livePartners, findLivePartner }
 
 export const NEEDS = [
   'start_company', 'payroll', 'bookkeeping_vat', 'banking', 'insurance',
-  'accounting_software', 'funding', 'online_setup', 'international', 'other',
+  'accounting_software', 'funding', 'online_setup', 'hr_staff', 'international', 'other',
 ];
 const BUSINESS_TYPES = ['limited_company', 'sole_trader', 'partnership', 'not_started', 'unknown'];
 const HANDOFF_REASONS = ['complex_question', 'complaint', 'regulated_advice', 'asked_for_person', 'funding_not_limited_company', 'other'];
@@ -20,7 +20,7 @@ const OWN_SERVICES_BY_NEED = {
   online_setup: ['addon_online', 'addon_domain'],
 };
 const PARTNER_CATEGORY_BY_NEED = {
-  banking: 'banking', insurance: 'insurance', accounting_software: 'software', funding: 'funding', online_setup: 'online',
+  banking: 'banking', insurance: 'insurance', accounting_software: 'software', funding: 'funding', online_setup: 'online', hr_staff: 'hr', payroll: 'hr',
 };
 
 export const DISCLOSURE = 'Accountapoint may earn a commission if you sign up through this link. The provider decides whether to accept you.';

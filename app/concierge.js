@@ -136,7 +136,7 @@
 
   // Partner offers: only partners whose links are live are returned.
   var grid = document.querySelector('[data-partners]');
-  var NAMES = { insurance: 'Insurance', banking: 'Banking', software: 'Accounting software', funding: 'Funding', online: 'Email and online tools' };
+  var NAMES = { insurance: 'Insurance', banking: 'Banking', software: 'Accounting software', funding: 'Funding', online: 'Email and online tools', hr: 'HR software' };
   fetch('/api/partners')
     .then(function (r) { return r.ok ? r.json() : null; })
     .then(function (j) {
