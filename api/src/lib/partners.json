@@ -1,0 +1,16 @@
+{
+  "_how_to_edit": "A partner appears on the page and is offered by the concierge only when status is \"live\" and url holds the tracking link copied from the partner's or network's dashboard. Keep summary to the partner's own approved wording.",
+  "partners": [
+    { "id": "simply-business", "name": "Simply Business", "category": "insurance", "regulated": "insurance", "network": "Awin", "summary": "Compare business insurance quotes, including public liability and professional indemnity.", "url": "", "status": "pending" },
+    { "id": "hiscox", "name": "Hiscox", "category": "insurance", "regulated": "insurance", "network": "Awin", "summary": "Business insurance for small businesses and professionals.", "url": "", "status": "pending" },
+    { "id": "axa-business", "name": "AXA Business Insurance", "category": "insurance", "regulated": "insurance", "network": "Awin", "summary": "Business insurance cover for small businesses.", "url": "", "status": "pending" },
+    { "id": "xero", "name": "Xero", "category": "software", "regulated": null, "network": "Direct", "summary": "Cloud accounting software for small businesses.", "url": "", "status": "pending" },
+    { "id": "sage", "name": "Sage", "category": "software", "regulated": null, "network": "Direct", "summary": "Accounting and payroll software for small businesses.", "url": "", "status": "pending" },
+    { "id": "tide", "name": "Tide", "category": "banking", "regulated": "payments", "network": "Direct", "summary": "Business current account for limited companies and sole traders.", "url": "", "status": "pending" },
+    { "id": "anna", "name": "ANNA Money", "category": "banking", "regulated": "payments", "network": "Direct", "summary": "Business account with built-in invoicing and tax tools.", "url": "", "status": "pending" },
+    { "id": "revolut-business", "name": "Revolut Business", "category": "banking", "regulated": "payments", "network": "Direct", "summary": "Business account with multi-currency payments.", "url": "", "status": "pending" },
+    { "id": "wise-business", "name": "Wise Business", "category": "banking", "regulated": "payments", "network": "Partnerize", "summary": "Send, receive and hold money in several currencies.", "url": "", "status": "pending" },
+    { "id": "iwoca", "name": "iwoca", "category": "funding", "regulated": "credit", "network": "Direct", "summary": "Flexible business finance for limited companies.", "url": "", "status": "pending" },
+    { "id": "swoop", "name": "Swoop", "category": "funding", "regulated": "credit", "network": "Direct", "summary": "Compare business loans, grants and equity options.", "url": "", "status": "pending" }
+  ]
+}

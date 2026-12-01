@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Business tools — Accountapoint</title>
+  <meta name="description" content="Find the right business services: company formation, payroll, bookkeeping, insurance, banking and funding. Ask the Accountapoint concierge.">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/concierge.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to main content</a>
+  <header class="top">
+    <div class="wrap top-row">
+      <a class="brand" href="https://www.accountapoint-ai.com/">Accountapoint</a>
+      <nav aria-label="Main">
+        <a href="https://www.accountapoint-ai.com/">Home</a>
+        <a href="#tools">Business tools</a>
+        <a href="#ask" class="btn-small">Ask the concierge</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero wrap">
+      <p class="eyebrow">Business tools</p>
+      <h1>Everything your business needs, in one place.</h1>
+      <p class="lead">Tell our AI concierge what you need. It will point you to our own services or a trusted provider, and pass you to a person whenever that's better.</p>
+      <a href="#ask" class="btn">Ask the concierge</a>
+    </section>
+
+    <section id="ask" class="wrap chat-section" aria-labelledby="ask-h">
+      <h2 id="ask-h">Ask the concierge</h2>
+      <div class="chat" data-chat>
+        <div class="chat-log" data-log aria-live="polite">
+          <div class="msg bot"><p>Hello, I'm the Accountapoint concierge, an AI assistant. What would you like help with today?</p></div>
+        </div>
+        <div class="starters" data-starters>
+          <button type="button">I want to start a limited company</button>
+          <button type="button">I need payroll for my staff</button>
+          <button type="button">I'm looking for business insurance</button>
+        </div>
+        <form class="chat-form" data-form>
+          <label for="chat-input" class="visually-hidden">Your message</label>
+          <textarea id="chat-input" rows="2" maxlength="2000" placeholder="Type your question…" required></textarea>
+          <button type="submit" class="btn">Send</button>
+        </form>
+        <p class="small">AI answers can be wrong and are not legal, tax or financial advice. Please don't share bank, card or ID details here. <a href="#privacy">How we use your messages</a>. <button type="button" class="link" data-reset>Start again</button></p>
+      </div>
+    </section>
+
+    <section id="tools" class="wrap" aria-labelledby="tools-h">
+      <h2 id="tools-h">Our services</h2>
+      <div class="grid">
+        <article class="card"><h3>Start a company</h3><p>Company formed, registered office, ID checks and statutory registers.</p><p class="price">£249 one-off</p><a href="https://www.accountapoint-ai.com/onboarding.html">Apply</a></article>
+        <article class="card"><h3>Pay your people</h3><p>Payslips, HMRC filing and pensions, from one person to hundreds.</p><p class="price">from £2 per payslip</p><a href="https://www.accountapoint-ai.com/onboarding.html">Apply</a></article>
+        <article class="card"><h3>Stay compliant</h3><p>Bookkeeping, VAT, year-end accounts and every deadline tracked.</p><p class="price">from £149 a month</p><a href="https://www.accountapoint-ai.com/onboarding.html">Apply</a></article>
+      </div>
+
+      <h2>Partner offers</h2>
+      <p class="notice" data-disclosure>Some links below are partner links: Accountapoint may earn a commission if you sign up, at no extra cost to you. Each provider decides whether to accept you. We do not give advice on which product is right for you.</p>
+      <div class="grid" data-partners>
+        <p class="muted">Partner offers for insurance, banking, accounting software and funding are coming soon.</p>
+      </div>
+    </section>
+
+    <section id="privacy" class="wrap small-print">
+      <h2>How we use your messages</h2>
+      <p>What you type to the concierge is sent to our AI provider (Anthropic) through our own server to produce a reply, and the conversation is kept in this browser tab only. If you ask us to contact you, we store the details you type so an adviser can reply. When you click a partner link we record which partner and when, but not your IP address, and set no cookies. See the full <a href="https://www.accountapoint-ai.com/privacy.html">privacy notice</a>.</p>
+    </section>
+  </main>
+
+  <footer class="wrap foot">
+    <p>Accountapoint Corporate Services Ltd, registered in Scotland, company number SC902004. Registered office: 24 York Street, Ayr KA8 8AZ. Insurance, banking, payments and funding are provided by third parties, who are responsible for their own products and acceptance decisions. Nothing on this page is legal, tax or financial advice. <a href="mailto:info@accountapoint-ai.com">info@accountapoint-ai.com</a></p>
+  </footer>
+</body>
+</html>
