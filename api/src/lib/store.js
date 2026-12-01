@@ -42,10 +42,12 @@ export function hubspotContact(record) {
     email: record.email,
     firstname: firstname || '',
     lastname: rest.join(' '),
-    lifecyclestage: 'lead',
-    hs_lead_status: 'NEW',
+    lifecyclestage: record.kind === 'sale' ? 'customer' : 'lead',
     message: `[Concierge ${record.kind}${record.need ? `: ${record.need}` : ''}${record.reason ? `: ${record.reason}` : ''}] ${record.summary || ''} (ref ${record.ref || ''})`.slice(0, 1000),
   };
+  if (record.kind !== 'sale') properties.hs_lead_status = record.kind === 'payment_failed' ? 'ATTEMPTED_TO_CONTACT' : 'NEW';
+  if (record.kind === 'sale') properties.message = `[Paid] ${record.product} ${(record.amountPence / 100).toFixed(2)} ${(record.currency || '').toUpperCase()} (Stripe ${record.id})`;
+  if (record.kind === 'payment_failed') delete properties.lifecyclestage;
   if (record.phone) properties.phone = record.phone;
   if (record.businessName) properties.company = record.businessName;
   return { inputs: [{ idProperty: 'email', id: record.email, properties }] };
@@ -72,6 +74,13 @@ export function createStore({ log = console } = {}) {
       const t = await table('conciergeleads');
       if (t) await t.createEntity({ partitionKey: record.kind, rowKey: record.id, ...record });
       else log.info?.(`[lead] ${JSON.stringify(record)}`);
+      await Promise.all([sendWebhook(record.kind, record), sendHubspot(record, log)]);
+    },
+    async saveSale(record) {
+      const t = await table('sales');
+      // Stripe can send the same event twice; upsert on the Stripe id so a sale is only recorded once.
+      if (t) await t.upsertEntity({ partitionKey: record.kind, rowKey: record.id, ...record }, 'Replace');
+      else log.info?.(`[sale] ${JSON.stringify(record)}`);
       await Promise.all([sendWebhook(record.kind, record), sendHubspot(record, log)]);
     },
     async saveClick(record) {

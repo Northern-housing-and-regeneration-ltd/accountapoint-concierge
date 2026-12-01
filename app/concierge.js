@@ -38,7 +38,7 @@
   }
 
   function safeUrl(u) {
-    return typeof u === 'string' && (/^\/api\/go\//.test(u) || /^https:\/\//.test(u) || /^mailto:/.test(u));
+    return typeof u === 'string' && (/^\/api\/(go|pay)\//.test(u) || /^https:\/\//.test(u) || /^mailto:/.test(u));
   }
 
   function addActions(box, actions) {
@@ -115,6 +115,24 @@
     render();
   });
   render();
+
+  // Pay buttons: services that can be paid for online get a "Pay now" link next to Apply.
+  fetch('/api/products')
+    .then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (j) {
+      (j && j.products || []).forEach(function (p) {
+        var card = document.querySelector('[data-product="' + p.key + '"]');
+        if (!card) return;
+        var a = el('a', 'btn-small', 'Pay now');
+        a.href = p.href + (state.ref ? '?ref=' + encodeURIComponent(state.ref) : '');
+        card.appendChild(a);
+      });
+    })
+    .catch(function () {});
+
+  if (/[?&]paid=/.test(location.search)) {
+    addMessage('assistant', 'Thank you, your payment has gone through. You will get a receipt by email, and the team will be in touch about next steps.');
+  }
 
   // Partner offers: only partners whose links are live are returned.
   var grid = document.querySelector('[data-partners]');

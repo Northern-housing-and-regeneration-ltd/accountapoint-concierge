@@ -63,3 +63,4 @@ h2 { color: var(--navy); }
   .msg { max-width: 100%; }
   .chat-form { flex-direction: column; }
 }
+.card .btn-small { margin-left: 10px; }

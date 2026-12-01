@@ -2,6 +2,7 @@
 // "action" (a button the page shows: a partner link, the application form, a booking link).
 import { randomUUID } from 'node:crypto';
 import { config } from './config.js';
+import { sellableProducts, stripeReady } from './payments.js';
 import { getServices, formatPrice, loadPartners, livePartners, findLivePartner } from './catalog.js';
 
 export const NEEDS = [
@@ -67,6 +68,18 @@ export const toolDefinitions = [
     },
   },
   {
+    name: 'checkout_link',
+    description:
+      "Show the visitor a button to pay for one of Accountapoint's own services on Stripe's secure checkout page. Use the product_key from find_options (only those with can_pay_online true), and only after the visitor has said they want to go ahead.",
+    strict: true,
+    input_schema: {
+      type: 'object',
+      properties: { product_key: { type: 'string', description: 'The product_key from find_options.' } },
+      required: ['product_key'],
+      additionalProperties: false,
+    },
+  },
+  {
     name: 'save_contact',
     description:
       "Save the visitor's contact details so the team can follow up. Only call it after the visitor has typed their details and clearly agreed to be contacted. Never ask for bank, card, ID or password details.",
@@ -111,9 +124,10 @@ export async function runTool(name, input, ctx) {
       const need = NEEDS.includes(args.need) ? args.need : 'other';
       const services = await getServices(ctx.fetch);
       const keys = OWN_SERVICES_BY_NEED[need] || [];
+      const payable = stripeReady() && ctx.payments !== false ? (await sellableProducts(ctx.fetch)).map((p) => p.key) : [];
       const own = services
         .filter((s) => keys.includes(s.product_key))
-        .map((s) => ({ service: s.label, price: formatPrice(s), price_confirmed: s.status === 'confirmed' }));
+        .map((s) => ({ product_key: s.product_key, service: s.label, price: formatPrice(s), price_confirmed: s.status === 'confirmed', can_pay_online: payable.includes(s.product_key) }));
       const category = PARTNER_CATEGORY_BY_NEED[need];
       const partners = category
         ? livePartners(ctx.partners || loadPartners())
@@ -136,6 +150,14 @@ export async function runTool(name, input, ctx) {
       const url = `/api/go/${encodeURIComponent(partner.id)}?ref=${encodeURIComponent(ctx.ref)}`;
       ctx.actions.push({ type: 'partner', label: `Go to ${partner.name}`, url, disclosure: DISCLOSURE });
       return JSON.stringify({ shown_to_visitor: true, partner: partner.name, disclosure: DISCLOSURE });
+    }
+
+    case 'checkout_link': {
+      const key = str(args.product_key, 60);
+      const product = stripeReady() ? (await sellableProducts(ctx.fetch)).find((p) => p.key === key) : null;
+      if (!product) return JSON.stringify({ error: 'That service cannot be paid for online yet. Use start_application instead.' });
+      ctx.actions.push({ type: 'pay', label: `Pay for ${product.label}`, url: `/api/pay/${encodeURIComponent(product.key)}?ref=${encodeURIComponent(ctx.ref)}` });
+      return JSON.stringify({ shown_to_visitor: true, service: product.label, note: "Payment is taken on Stripe's secure page." });
     }
 
     case 'start_application': {

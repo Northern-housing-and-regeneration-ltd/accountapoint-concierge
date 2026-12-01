@@ -2,6 +2,9 @@
 //   POST /api/chat           one concierge turn
 //   GET  /api/partners       the live partner offers for the Business tools page
 //   GET  /api/go/{partner}   logs a click and redirects to the partner's tracking link
+//   GET  /api/pay/{product} starts Stripe Checkout for one of our own services
+//   POST /api/stripe-webhook records paid sales (and failed subscription payments)
+//   GET  /api/products       what can be paid for online right now
 //   GET  /api/health         uptime check
 import { app } from '@azure/functions';
 import Anthropic from '@anthropic-ai/sdk';
@@ -11,6 +14,7 @@ import { runConcierge, BadRequest } from '../lib/agent.js';
 import { livePartners, findLivePartner } from '../lib/catalog.js';
 import { createStore } from '../lib/store.js';
 import { DISCLOSURE } from '../lib/tools.js';
+import { stripeReady, sellableProducts, createCheckout, verifyStripeSignature, saleFromEvent } from '../lib/payments.js';
 
 const store = createStore();
 const json = (status, body) => ({ status, jsonBody: body, headers: { 'Cache-Control': 'no-store' } });
@@ -87,9 +91,65 @@ app.http('go', {
   },
 });
 
+const siteUrlFor = (req) => config.siteUrl || new URL(req.url).origin;
+
+app.http('products', {
+  route: 'products',
+  methods: ['GET'],
+  authLevel: 'anonymous',
+  handler: async () => {
+    const products = stripeReady() ? (await sellableProducts()).map(({ key, label, mode }) => ({ key, label, mode, href: `/api/pay/${key}` })) : [];
+    return { status: 200, jsonBody: { products }, headers: { 'Cache-Control': 'public, max-age=300' } };
+  },
+});
+
+app.http('pay', {
+  route: 'pay/{product}',
+  methods: ['GET'],
+  authLevel: 'anonymous',
+  handler: async (req, context) => {
+    const fallback = { status: 302, headers: { Location: config.onboardingUrl, 'Cache-Control': 'no-store' } };
+    if (!stripeReady()) return fallback;
+    if (rateLimited(`pay:${visitorKey(req)}`)) return json(429, { error: 'rate', message: 'Please wait a minute and try again.' });
+    const ref = (req.query.get('ref') || '').replace(/[^a-f0-9-]/gi, '').slice(0, 36);
+    try {
+      const url = await createCheckout(String(req.params.product || '').slice(0, 60), { ref, siteUrl: siteUrlFor(req) });
+      if (!url) return fallback; // not sellable online yet: send them to the application form instead
+      return { status: 303, headers: { Location: url, 'Cache-Control': 'no-store' } };
+    } catch (err) {
+      context.error(`[pay] ${err?.message}`);
+      return fallback;
+    }
+  },
+});
+
+app.http('stripeWebhook', {
+  route: 'stripe-webhook',
+  methods: ['POST'],
+  authLevel: 'anonymous',
+  handler: async (req, context) => {
+    const raw = await req.text();
+    if (!verifyStripeSignature(raw, req.headers.get('stripe-signature'), config.stripeWebhookSecret)) {
+      return { status: 400, body: 'bad signature' };
+    }
+    let event;
+    try { event = JSON.parse(raw); } catch { return { status: 400, body: 'bad json' }; }
+    const sale = saleFromEvent(event);
+    if (sale) {
+      try {
+        await store.saveSale(sale);
+      } catch (err) {
+        context.error(`[stripe] sale not saved ${sale.id}: ${err?.message}`);
+        return { status: 500, body: 'retry' }; // Stripe retries for up to three days
+      }
+    }
+    return { status: 200, jsonBody: { received: true } };
+  },
+});
+
 app.http('health', {
   route: 'health',
   methods: ['GET'],
   authLevel: 'anonymous',
-  handler: async () => json(200, { ok: true, product: 'accountapoint-concierge', model: config.model, keySet: Boolean(process.env.ANTHROPIC_API_KEY) }),
+  handler: async () => json(200, { ok: true, product: 'accountapoint-concierge', model: config.model, keySet: Boolean(process.env.ANTHROPIC_API_KEY), stripeSet: stripeReady(), webhookSet: Boolean(config.stripeWebhookSecret) }),
 });

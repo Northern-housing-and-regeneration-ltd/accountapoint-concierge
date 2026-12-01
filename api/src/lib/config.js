@@ -17,5 +17,14 @@ export const config = {
   leadWebhookUrl: env.LEAD_WEBHOOK_URL || '',
   // Optional: a HubSpot private app token (scope crm.objects.contacts.write). Leads become HubSpot contacts.
   hubspotToken: env.HUBSPOT_TOKEN || '',
+  // Stripe: a restricted or secret key (Checkout Sessions write), the webhook signing secret,
+  // and optional Price ids per product as JSON, e.g. {"plan_employer":"price_123"}.
+  stripeKey: env.STRIPE_SECRET_KEY || '',
+  stripeWebhookSecret: env.STRIPE_WEBHOOK_SECRET || '',
+  stripePrices: env.STRIPE_PRICES || '',
+  // The public address of this app, used for Stripe's return links.
+  siteUrl: (env.SITE_URL || '').replace(/\/$/, ''),
+  // Shown as a required tick-box at checkout once a terms page exists.
+  termsUrl: env.TERMS_URL || '',
   rateLimitPerMinute: Number(env.RATE_LIMIT_PER_MINUTE || 12),
 };

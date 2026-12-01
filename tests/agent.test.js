@@ -133,3 +133,93 @@ test('a lead maps to a HubSpot contact upsert on email', async () => {
   assert.equal(c.properties.company, 'Sam Ltd');
   assert.match(c.properties.message, /payroll/);
 });
+
+// ---- Payments (Stripe) ----
+import { createHmac } from 'node:crypto';
+import { config } from '../api/src/lib/config.js';
+import { sellableProducts, checkoutParams, stripeForm, createCheckout, verifyStripeSignature, saleFromEvent } from '../api/src/lib/payments.js';
+import { hubspotContact } from '../api/src/lib/store.js';
+
+const withStripe = async (fn, prices = '') => {
+  const old = { k: config.stripeKey, p: config.stripePrices };
+  config.stripeKey = 'sk_test_x'; config.stripePrices = prices;
+  try { await fn(); } finally { config.stripeKey = old.k; config.stripePrices = old.p; }
+};
+
+test('only confirmed one-off prices, or products with a Stripe Price id, can be paid for', async () => {
+  resetServiceCache();
+  await withStripe(async () => {
+    const keys = (await sellableProducts(offerFetch)).map((p) => p.key);
+    assert.deepEqual(keys, ['formation']);
+  });
+  resetServiceCache();
+  const feed = async () => ({ ok: true, json: async () => ({ items: [
+    { product_key: 'formation', label: 'Company formation', amount_pence: 24900, billing: 'one_off', status: 'confirmed' },
+    { product_key: 'plan_employer', label: 'Employer plan', amount_pence: 4500, billing: 'monthly', status: 'option' },
+    { product_key: 'addon_books', label: 'Books', amount_pence: 14900, billing: 'monthly', status: 'confirmed' },
+  ] }) });
+  await withStripe(async () => {
+    const out = await sellableProducts(feed);
+    assert.deepEqual(out.map((p) => [p.key, p.mode]), [['formation', 'payment'], ['plan_employer', 'subscription']]);
+  }, '{"plan_employer":"price_123"}');
+});
+
+test('checkout session is GBP, hosted, tied to the chat reference, and form-encoded for Stripe', () => {
+  const p = checkoutParams({ key: 'formation', label: 'Company formation', amountPence: 24900, mode: 'payment' }, { ref: REF, siteUrl: 'https://partners.example' });
+  const form = stripeForm(p);
+  assert.equal(form.get('line_items[0][price_data][currency]'), 'gbp');
+  assert.equal(form.get('line_items[0][price_data][unit_amount]'), '24900');
+  assert.equal(form.get('client_reference_id'), REF);
+  assert.equal(form.get('metadata[product]'), 'formation');
+  assert.equal(form.get('invoice_creation[enabled]'), 'true');
+  assert.match(form.get('success_url'), /^https:\/\/partners\.example\//);
+});
+
+test('createCheckout posts to Stripe with the key and returns the hosted page url', async () => {
+  resetServiceCache();
+  await withStripe(async () => {
+    const calls = [];
+    const f = async (url, opts) => {
+      if (String(url).includes('stripe.com')) { calls.push({ url, opts }); return { ok: true, json: async () => ({ url: 'https://checkout.stripe.com/c/pay/cs_test_1' }) }; }
+      return offerFetch();
+    };
+    assert.equal(await createCheckout('formation', { ref: REF, siteUrl: 'https://x', fetchImpl: f }), 'https://checkout.stripe.com/c/pay/cs_test_1');
+    assert.equal(calls[0].opts.headers.Authorization, 'Bearer sk_test_x');
+    assert.equal(await createCheckout('plan_growth', { ref: REF, siteUrl: 'https://x', fetchImpl: f }), null);
+  });
+});
+
+test('webhook signatures are checked', () => {
+  const body = '{"id":"evt_1"}';
+  const t = Math.floor(Date.now() / 1000);
+  const sig = createHmac('sha256', 'whsec_test').update(`${t}.${body}`).digest('hex');
+  assert.equal(verifyStripeSignature(body, `t=${t},v1=${sig}`, 'whsec_test'), true);
+  assert.equal(verifyStripeSignature(body + ' ', `t=${t},v1=${sig}`, 'whsec_test'), false);
+  assert.equal(verifyStripeSignature(body, `t=${t - 3600},v1=${sig}`, 'whsec_test'), false);
+  assert.equal(verifyStripeSignature(body, '', 'whsec_test'), false);
+});
+
+test('a paid checkout becomes a sale and a HubSpot customer; unpaid sessions are ignored', () => {
+  const session = { id: 'cs_1', payment_status: 'paid', amount_total: 24900, currency: 'gbp', mode: 'payment', client_reference_id: REF, metadata: { product: 'formation' }, customer_details: { email: 'sam@example.co.uk', name: 'Sam Smith' } };
+  const sale = saleFromEvent({ type: 'checkout.session.completed', data: { object: session } });
+  assert.equal(sale.kind, 'sale');
+  assert.equal(sale.amountPence, 24900);
+  const c = hubspotContact(sale).inputs[0].properties;
+  assert.equal(c.lifecyclestage, 'customer');
+  assert.equal(c.hs_lead_status, undefined);
+  assert.match(c.message, /Paid.*formation.*249\.00 GBP/);
+  assert.equal(saleFromEvent({ type: 'checkout.session.completed', data: { object: { ...session, payment_status: 'unpaid' } } }), null);
+  assert.equal(saleFromEvent({ type: 'customer.created', data: { object: {} } }), null);
+});
+
+test('checkout_link only offers services that can be paid online', async () => {
+  resetServiceCache();
+  await withStripe(async () => {
+    const c = ctx();
+    assert.match(await runTool('checkout_link', { product_key: 'plan_growth' }, c), /cannot be paid/);
+    await runTool('checkout_link', { product_key: 'formation' }, c);
+    assert.equal(c.actions[0].url, `/api/pay/formation?ref=${REF}`);
+    const opts = JSON.parse(await runTool('find_options', { need: 'start_company', business_type: 'not_started' }, c));
+    assert.equal(opts.own_services.find((s) => s.product_key === 'formation').can_pay_online, true);
+  });
+});

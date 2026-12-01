@@ -9,6 +9,9 @@ Static Web App** — republishing that app without its original `api` folder wou
   - `POST /api/chat` — one concierge turn (Claude Messages API with tools)
   - `GET /api/partners` — partner offers whose links are live
   - `GET /api/go/{partner}` — logs a click (no IP, no cookie) and redirects to the partner's tracking link
+  - `GET /api/products` — which of our own services can be paid for online right now
+  - `GET /api/pay/{product}` — starts Stripe Checkout (hosted by Stripe; card details never reach us)
+  - `POST /api/stripe-webhook` — records paid sales and failed subscription payments, and marks the buyer as a customer in HubSpot
   - `GET /api/health` — uptime check
 - `tests/` — tests using a scripted stand-in for Claude, so they cost nothing: `cd api && npm install && npm test`
 
@@ -42,10 +45,21 @@ paste the tracking link into `url` and set `"status": "live"`. Only partners wit
    | `CONCIERGE_EFFORT` | no | `low` (default), `medium` or `high` |
    | `RATE_LIMIT_PER_MINUTE` | no | Messages per visitor per minute, default 12 |
 
-3. Open `https://<app>.azurestaticapps.net/api/health` — it should show `"keySet": true`.
-4. **Squarespace DNS** → add `CNAME partners → <app>.azurestaticapps.net`, then in Azure → Custom domains add
+3. **Stripe** (payments, paid out to the bank account in Stripe → Settings → Business → Bank accounts):
+   - Developers → API keys → copy the **Secret key** (or create a restricted key with Checkout Sessions: Write) into `STRIPE_SECRET_KEY`. Use the `sk_test_` key first, the `sk_live_` key on launch day.
+   - Developers → Webhooks → Add endpoint `https://partners.accountapoint-ai.com/api/stripe-webhook`, events
+     `checkout.session.completed`, `checkout.session.async_payment_succeeded`, `invoice.payment_failed`.
+     Copy its **Signing secret** (`whsec_…`) into `STRIPE_WEBHOOK_SECRET`.
+   - Set `SITE_URL` to `https://partners.accountapoint-ai.com`.
+   - The £249 company formation can be paid for straight away. For monthly plans or per-payslip billing, create the
+     product with a recurring price in Stripe → Product catalogue, then add its Price id to `STRIPE_PRICES`, e.g.
+     `{"plan_employer":"price_123","addon_books":"price_456"}`. Until then those services show Apply instead of Pay now.
+   - When a terms page exists, set `TERMS_URL` and Stripe adds a required "I agree to the terms" tick-box
+     (also add the URL in Stripe → Settings → Public details).
+4. Open `https://<app>.azurestaticapps.net/api/health` — it should show `"keySet": true`, `"stripeSet": true` and `"webhookSet": true`.
+5. **Squarespace DNS** → add `CNAME partners → <app>.azurestaticapps.net`, then in Azure → Custom domains add
    `partners.accountapoint-ai.com`.
-5. Link to `https://partners.accountapoint-ai.com` from the main site's menu.
+6. Link to `https://partners.accountapoint-ai.com` from the main site's menu.
 
 ## Running locally
 
