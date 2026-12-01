@@ -38,7 +38,7 @@
   }
 
   function safeUrl(u) {
-    return typeof u === 'string' && (/^\/api\/(go|pay)\//.test(u) || /^https:\/\//.test(u) || /^mailto:/.test(u));
+    return typeof u === 'string' && (/^\/(?!\/)/.test(u) || /^https:\/\//.test(u) || /^mailto:/.test(u));
   }
 
   function addActions(box, actions) {

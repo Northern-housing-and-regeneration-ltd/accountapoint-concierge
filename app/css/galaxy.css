@@ -1,0 +1,80 @@
+/* Galaxy finish (Dec 2026). Loaded last on every public page. It only adds a deep-space backdrop,
+   a faint star field and a gentle nebula glow, plus a gradient on headline highlights.
+   Layout, wording and components are unchanged. Remove this file's <link> to go back to the plain look. */
+
+:root{
+  --gx-violet:#8B7CF6;
+  --gx-cyan:#5CC8F2;
+  --gx-blue:#3B82F6;
+}
+
+/* ---------- Dark (the default look) ---------- */
+:root[data-theme="dark"]{
+  --bg:#060A17;
+  --band:rgba(9,15,34,.78);
+  --band-2:#111A36;
+  --surface:#0C142B;
+  --surface-2:#111B36;
+  --sunk:#080F22;
+  --rule:#1D2A4C;
+  --rule-2:#162240;
+  --accent-soft:#1A2350;
+  --bg-2:#0C142B; --bg-3:#111B36; --panel:#0C142B; --card:#0C142B; --line:#1D2A4C;
+}
+:root[data-theme="dark"] body{
+  background:
+    radial-gradient(1100px 620px at 8% -8%, rgba(139,124,246,.20), transparent 62%),
+    radial-gradient(900px 560px at 100% 12%, rgba(92,200,242,.11), transparent 60%),
+    radial-gradient(1000px 700px at 50% 110%, rgba(59,130,246,.10), transparent 60%),
+    #060A17;
+  background-attachment:fixed;
+}
+/* Star field: three layers of tiny dots, fixed behind the content. */
+:root[data-theme="dark"] body::before{
+  content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background-image:
+    radial-gradient(1px 1px at 12% 18%, rgba(255,255,255,.75), transparent 60%),
+    radial-gradient(1px 1px at 68% 32%, rgba(255,255,255,.55), transparent 60%),
+    radial-gradient(1.4px 1.4px at 38% 72%, rgba(200,215,255,.7), transparent 60%),
+    radial-gradient(1px 1px at 86% 84%, rgba(255,255,255,.5), transparent 60%),
+    radial-gradient(1.2px 1.2px at 24% 52%, rgba(190,180,255,.55), transparent 60%),
+    radial-gradient(1px 1px at 54% 8%, rgba(255,255,255,.5), transparent 60%);
+  background-size:340px 340px, 460px 460px, 520px 520px, 610px 610px, 280px 280px, 720px 720px;
+  opacity:.7;
+}
+@media (prefers-reduced-motion: no-preference){
+  :root[data-theme="dark"] body::before{animation:gx-twinkle 9s ease-in-out infinite alternate}
+}
+@keyframes gx-twinkle{from{opacity:.55}to{opacity:.8}}
+
+:root[data-theme="dark"] .btn-p,
+:root[data-theme="dark"] .btn.btn-p,
+:root[data-theme="dark"] .btn-sig{
+  background:linear-gradient(135deg,#4F8DF7 0%,#7C6CF2 100%);
+  color:#fff;
+  box-shadow:0 0 0 1px rgba(139,124,246,.35),0 8px 28px -10px rgba(124,108,242,.65);
+}
+:root[data-theme="dark"] .btn-p:hover,:root[data-theme="dark"] .btn-sig:hover{filter:brightness(1.08)}
+:root[data-theme="dark"] header.top{background:rgba(6,10,23,.72);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+
+/* ---------- Light ---------- */
+:root:not([data-theme="dark"]) body{
+  background:
+    radial-gradient(1000px 520px at 8% -10%, rgba(139,124,246,.10), transparent 62%),
+    radial-gradient(800px 480px at 100% 6%, rgba(92,200,242,.10), transparent 60%),
+    var(--bg);
+  background-attachment:fixed;
+}
+
+/* ---------- Both ---------- */
+.hero h1 em,
+h1 em{
+  font-style:normal;
+  background:linear-gradient(90deg,#2F6FE0 0%,#7C5CF0 55%,#1593C4 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+:root[data-theme="dark"] .hero h1 em,
+:root[data-theme="dark"] h1 em{
+  background:linear-gradient(90deg,#7DD3FC 0%,#A99BFF 55%,#60A5FA 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}

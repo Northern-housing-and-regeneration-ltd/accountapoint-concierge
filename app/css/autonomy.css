@@ -1,0 +1,23 @@
+/* "What your bots do" (js/room-autonomy.js). Uses the portal tokens; one column at 390px, cards side by side from 720px. */
+.room-autonomy fieldset{border:0;margin:0 0 8px;padding:0;min-width:0}
+.room-autonomy legend{font:600 16px var(--display);margin:0 0 10px;padding:0}
+.au-cards{display:grid;grid-template-columns:1fr;gap:12px}
+.au-card{position:relative}
+.au-card input{position:absolute;opacity:0;width:44px;height:44px;margin:0;top:0;left:0}
+.au-card label{display:block;margin:0;padding:14px 14px 14px 14px;border:2px solid var(--rule);border-radius:var(--r-lg);background:var(--surface);cursor:pointer;font-weight:400}
+.au-card.on label{border-color:var(--accent);background:var(--accent-soft)}
+.au-card input:focus-visible+label{outline:3px solid var(--navy);outline-offset:2px}
+.au-card input:disabled+label{cursor:default}
+.au-pname{display:block;font:600 16px var(--display)}
+.au-ppct{display:block;font:600 28px var(--mono);margin:4px 0}
+.au-pnote{display:block;font-size:13px;color:var(--mute)}
+.au-now{margin:12px 0 16px;font-weight:600}
+.au-list{list-style:none;margin:0;padding:0}
+.au-row{padding:10px 0;border-top:1px solid var(--rule-2)}
+.au-row:first-child{border-top:0}
+.au-row label{margin:0 0 6px}
+.au-row .au-why{margin:4px 0 0;min-height:0}.au-row .au-why:empty{display:none}
+.au-mode{font-weight:600}
+.au-dl{margin:0}.au-dl dt{font-weight:600;margin-top:10px}.au-dl dd{margin:2px 0 0;color:var(--mute);font-size:14px}
+.au-act .btn{min-width:120px}
+@media (min-width:720px){.au-cards{grid-template-columns:repeat(3,1fr)}.au-row{display:grid;grid-template-columns:1fr 220px;gap:6px 16px;align-items:center}.au-row label{margin:0}.au-row .au-why{grid-column:1/-1}}

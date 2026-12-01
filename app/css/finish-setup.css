@@ -1,0 +1,50 @@
+/* Finish your setup (js/finish-setup.js). Tokens come from portal.css; nothing here is a colour of its own. Works from 320px: one column, full-width buttons under 640px. */
+.fs-card h2{margin-bottom:8px}
+.fs-prog{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 12px}
+.fs-bar{flex:1 1 140px;min-width:120px;height:10px;border-radius:99px;overflow:hidden;appearance:none;-webkit-appearance:none;border:0;background:var(--sunk)}
+.fs-bar::-webkit-progress-bar{background:var(--sunk);border-radius:99px}
+.fs-bar::-webkit-progress-value{background:var(--accent);border-radius:99px}
+.fs-bar::-moz-progress-bar{background:var(--accent);border-radius:99px}
+.fs-list{list-style:none;margin:0;padding:0}
+.fs-item{padding:12px 0;border-bottom:1px solid var(--rule)}
+.fs-item:last-child{border-bottom:0}
+.fs-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.fs-text{margin:6px 0 0;overflow-wrap:anywhere}
+.fs-act{margin:10px 0 0}
+.fs-act .btn{display:inline-block;text-align:center;text-decoration:none}
+.fs-pill-done{background:var(--ok-soft);color:var(--ok)}
+.fs-pill-todo{background:var(--warn-soft);color:var(--warn)}
+.fs-pill-waiting{background:var(--accent-soft);color:var(--accent-text)}
+.fs-pill-na{background:var(--sunk);color:var(--mute)}
+.fs-na .fs-text{color:var(--mute)}
+.fs-up{margin-top:10px;display:grid;gap:12px}
+.fs-file label{display:block;margin-bottom:4px;overflow-wrap:anywhere}
+.fs-file input[type=file]{width:100%;max-width:100%}
+@media (max-width:640px){.fs-act .btn{display:block;width:100%}.fs-card{padding:14px}}
+/* Client checks (js/room-kyc.js), practice desk */
+.room-kyc .kc-person{margin:12px 0 0;padding-top:8px;border-top:1px solid var(--rule)}
+.room-kyc .kc-person h4{margin:0 0 6px;overflow-wrap:anywhere}
+.room-kyc .kc-checks{list-style:none;margin:0;padding:0}
+.room-kyc .kc-check{padding:8px 0}
+.room-kyc .kc-detail{margin:4px 0 6px;overflow-wrap:anywhere}
+.room-kyc .kc-decide{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 8px;align-items:center}
+.room-kyc .kc-decide .btn{grid-column:1 / -1;justify-self:start}
+.room-kyc .kc-lab{font-size:13px;color:var(--mute)}
+.room-kyc .pill.kc-ok{background:var(--ok-soft);color:var(--ok)}
+.room-kyc .pill.kc-warn{background:var(--warn-soft);color:var(--warn)}
+@media (max-width:640px){.room-kyc .kc-decide .btn,.room-kyc .card .btn{width:100%}.room-kyc .card{padding:14px}}
+.room-kyc .kc-files{list-style:none;margin:0 0 8px;padding:0}.room-kyc .kc-files li{display:flex;gap:8px;align-items:center;justify-content:space-between;padding:4px 0}.room-kyc .kc-fname{overflow-wrap:anywhere;min-width:0}
+@media (max-width:640px){.room-kyc .kc-files li{flex-direction:column;align-items:stretch}}
+/* New clients (js/room-newclients.js), practice desk */
+.room-newclients .nc-steps{list-style:none;margin:0;padding:0}
+.room-newclients .nc-step{padding:8px 0;border-top:1px solid var(--rule)}.room-newclients .nc-step:first-child{border-top:0}
+.room-newclients .nc-step p{margin:4px 0;overflow-wrap:anywhere}
+.room-newclients .nc-act{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center}
+.room-newclients .nc-lab{font-size:13px;color:var(--mute)}
+.room-newclients .pill.nc-ok{background:var(--ok-soft);color:var(--ok)}
+.room-newclients .pill.nc-stuck{background:var(--warn-soft);color:var(--warn)}
+.room-newclients .nc-open{text-align:left;overflow-wrap:anywhere}
+.room-newclients .nc-form{display:grid;gap:6px;max-width:520px}
+.room-newclients .nc-intros{margin:0 0 10px;padding-left:18px}.room-newclients .nc-intros li{overflow-wrap:anywhere}
+@media (max-width:640px){.room-newclients .nc-act .btn,.room-newclients .nc-act input,.room-newclients .nc-form .btn{width:100%}.room-newclients .card{padding:14px}}
+.room-newclients .nc-pager{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}

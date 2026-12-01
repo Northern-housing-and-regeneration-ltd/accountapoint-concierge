@@ -8,8 +8,10 @@ export const config = {
   // Chat replies: "low" keeps answers quick. Raise to "medium" if answer quality drops.
   effort: env.CONCIERGE_EFFORT || 'low',
   maxToolRounds: Number(env.CONCIERGE_MAX_TOOL_ROUNDS || 6),
-  offerUrl: env.OFFER_URL || 'https://www.accountapoint-ai.com/api/offer',
-  onboardingUrl: env.ONBOARDING_URL || 'https://www.accountapoint-ai.com/onboarding.html',
+  // The original back end (portal, sign-up, price feed) keeps running on the old Static Web App.
+  legacyOrigin: (env.LEGACY_ORIGIN || 'https://happy-coast-063a0dc10.4.azurestaticapps.net').replace(/\/$/, ''),
+  offerUrl: env.OFFER_URL || `${(env.LEGACY_ORIGIN || 'https://happy-coast-063a0dc10.4.azurestaticapps.net').replace(/\/$/, '')}/api/offer`,
+  onboardingUrl: env.ONBOARDING_URL || '/onboarding.html',
   bookingUrl: env.BOOKING_URL || '',
   contactEmail: env.CONTACT_EMAIL || 'info@accountapoint-ai.com',
   tablesConnection: env.AZURE_TABLES_CONNECTION || '',

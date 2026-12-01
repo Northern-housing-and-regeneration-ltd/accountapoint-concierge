@@ -1,78 +1,714 @@
-<!doctype html>
-<html lang="en-GB">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Business tools — Accountapoint</title>
-  <meta name="description" content="Find the right business services: company formation, payroll, bookkeeping, insurance, banking and funding. Ask the Accountapoint concierge.">
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="/styles.css">
-  <script src="/concierge.js" defer></script>
+<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Accountapoint — your brand, our back office for UK accountancy practices</title><meta name="description" content="The white-label back office for accountants: sell formation, payroll, compliance, a business account with a Visa card and more under your own brand, and keep 85% of the profit."><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230F1E2B'/%3E%3Cpath d='M8 52C18 24 30 12 52 10' stroke='%237E9BB4' stroke-width='5.5' fill='none' stroke-linecap='round'/%3E%3Cpath d='M14 54L30 16 46 54H38L30 34 22 54Z' fill='%23fff'/%3E%3Ccircle cx='52' cy='14' r='7' fill='%233FA9E8'/%3E%3C/svg%3E"><link rel="canonical" href="https://www.accountapoint-ai.com/"><meta property="og:type" content="website"><meta property="og:site_name" content="Accountapoint"><meta property="og:title" content="Accountapoint — your brand, our back office for UK accountancy practices"><meta property="og:description" content="The white-label back office for accountants: sell formation, payroll, compliance, a business account with a Visa card and more under your own brand, and keep 85% of the profit."><meta property="og:url" content="https://www.accountapoint-ai.com/"><meta property="og:image" content="https://www.accountapoint-ai.com/img/share-card.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="675"><meta property="og:image:alt" content="Accountapoint"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://www.accountapoint-ai.com/img/share-card.jpg"><meta name="twitter:title" content="Accountapoint — your brand, our back office for UK accountancy practices"><meta name="twitter:description" content="The white-label back office for accountants: sell formation, payroll, compliance, a business account with a Visa card and more under your own brand, and keep 85% of the profit."><meta name="theme-color" content="#F3F7FB"><link rel="stylesheet" href="ap-home.css">
+<link rel="preload" href="fonts/ibm-plex-sans-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="fonts/fonts.css"><script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Accountapoint","url":"https://www.accountapoint-ai.com/","logo":"https://www.accountapoint-ai.com/img/logo.png"}</script>
+<link rel="stylesheet" href="/css/galaxy.css">
 </head>
 <body>
-  <a class="skip" href="#main">Skip to main content</a>
-  <header class="top">
-    <div class="wrap top-row">
-      <a class="brand" href="https://www.accountapoint-ai.com/">Accountapoint</a>
-      <nav aria-label="Main">
-        <a href="https://www.accountapoint-ai.com/">Home</a>
-        <a href="#tools">Business tools</a>
-        <a href="#ask" class="btn-small">Ask the concierge</a>
-      </nav>
+<a class="skip" href="#main">Skip to main content</a>
+<header class="top">
+  <div class="wrap nav">
+    <a class="brand" href="#top" aria-label="Accountapoint home">
+      <svg width="38" height="38" viewBox="0 0 64 64" aria-hidden="true">
+        <path d="M8 52 C18 24, 30 12, 52 10" stroke="#7E9BB4" stroke-width="5.5" fill="none" stroke-linecap="round"/>
+        <path d="M14 54 L30 16 L46 54 L38 54 L30 34 L22 54 Z" fill="#fff"/>
+        <rect x="24" y="42" width="12" height="5.5" fill="#fff"/>
+        <circle cx="52" cy="14" r="7" fill="#3FA9E8"/>
+      </svg>
+      <b>Accounta<span>point</span></b>
+    </a>
+    <nav aria-label="Main">
+      <a href="#programme">How it works</a>
+      <a href="#sample">Sample site</a>
+      <a href="#checkout">Checkout</a>
+      <a href="#card">The card</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#what-we-do">What we do</a>
+      <a href="/accountants.html">For accountants</a><a href="/business-tools.html">Business tools</a><a href="/insurance-credit.html">Insurance and credit</a><a href="/blog/">Blog</a>
+      <a href="/portal.html">Client login</a>
+    </nav>
+    <div class="acts">
+      <button class="search-pill" id="siteSearchBtn" type="button" aria-label="Search the site"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span>Search</span><kbd>Ctrl K</kbd></button>
+      <button class="icon-btn" id="themeBtn" type="button" aria-label="Switch light or dark theme" title="Theme">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      </button>
+
+      <a class="btn btn-sig btn-sm hide-s" href="#programme">Become a reseller</a>
+      <button class="icon-btn mnav-btn" id="mnavBtn" type="button" aria-label="Open menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
     </div>
-  </header>
+  </div>
+  <div class="mnav" id="mnav" hidden>
+    <div class="wrap">
+      <a href="#programme">How it works</a><a href="#sample">Sample site</a><a href="#checkout">Checkout</a><a href="#card">The card</a><a href="#pricing">Pricing</a><a href="#what-we-do">What we do</a><a href="#contact">Talk to us</a><a href="/accountants.html">For accountants</a><a href="/business-tools.html">Business tools</a><a href="/insurance-credit.html">Insurance and credit</a><a href="/blog/">Blog</a><a href="/portal.html">Client login</a>
+      <div class="row ap-s1"><a class="btn btn-sig" href="#programme">Become a reseller</a></div>
+    </div>
+  </div>
+</header>
 
-  <main id="main">
-    <section class="hero wrap">
-      <p class="eyebrow">Business tools</p>
-      <h1>Everything your business needs, in one place.</h1>
-      <p class="lead">Tell our AI concierge what you need. It will point you to our own services or a trusted provider, and pass you to a person whenever that's better.</p>
-      <a href="#ask" class="btn">Ask the concierge</a>
-    </section>
+<main id="main" tabindex="-1">
+<div id="top">
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="status-pill"><i></i>For accountants · white-label back office</div>
+      <p class="eyebrow">Accountapoint reseller programme</p>
+      <h1 class="ap-s2">Your brand.<br><em>Our back office.</em></h1>
+      <p class="lede">Sell company formation, payroll, expenses, accounts, a business account with a Visa card, and every other back-office service under your own name. Your clients only ever see your brand. We do the work, take every payment for you, and pay you 85% of the profit automatically.</p>
+      <div class="hero-ctas">
+        <a class="btn btn-sig" href="#programme">Become a reseller</a>
+        <a class="btn btn-g" href="/accountants.html#rooms-h">Explore practice tools</a>
+      </div>
+      <p class="hero-alt">Run a business, not a practice? <a href="#contact">We will introduce you to an accountant who offers Accountapoint →</a></p>
+      <div class="figs">
+        <div><b>85%</b><span>of profit, paid to you</span></div>
+        <div data-offer="payroll_payslip"><b>£2</b><span>per wage slip</span></div>
+        <div data-offer="account_card"><b>£14.99</b><span>account + Visa card / mo</span></div>
+        <div><b>100%</b><span>your brand to clients</span></div>
+      </div>
+    </div>
+    <div class="map" aria-label="Diagram: your brand at the centre, connected to HMRC, Companies House, payments, the Accountapoint card, payroll, ledgers and Guernsey">
+      <span class="map-tag">Your brand · our connected stack</span>
+      <canvas id="mapCanvas"></canvas>
+      <div class="map-cap"><span>Filings · payments · payouts</span><span id="mapClock">--:--:-- GMT</span></div>
+    </div>
+  </div>
+</section>
+<div class="strip" aria-hidden="true"><div class="strip-in" id="strip"></div></div>
 
-    <section id="ask" class="wrap chat-section" aria-labelledby="ask-h">
-      <h2 id="ask-h">Ask the concierge</h2>
-      <div class="chat" data-chat>
-        <div class="chat-log" data-log aria-live="polite">
-          <div class="msg bot"><p>Hello, I'm the Accountapoint concierge, an AI assistant. What would you like help with today?</p></div>
+<!-- HOW RESELLING WORKS -->
+<section class="sec ap-s3" id="programme">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><p class="eyebrow">The reseller programme</p><h2>Sell everything. Keep 85% of the profit.</h2></div>
+      <p class="lede">Accountapoint sells only through accountants. You put your name on the services, set up your clients, and we run the work behind you. Every client payment comes to us first, costs come off, and 85% of what is left is split straight to your account.</p>
+    </div>
+    <div class="grid-2 ap-s4">
+      <div class="steps light">
+        <div><span class="n">01</span><p><b>Join the programme</b><span>Tell us about your practice. We check your business and set up your reseller account.</span></p></div>
+        <div><span class="n">02</span><p><b>Brand your site</b><span>Your logo, colours and domain on the sales site, checkout, invoices and client portal.</span></p></div>
+        <div><span class="n">03</span><p><b>Clients buy from you</b><span>They pay through your checkout: pay by bank first, then card, Apple Pay or Google Pay, payment links or a subscription.</span></p></div>
+        <div><span class="n">04</span><p><b>You are paid automatically</b><span>Each payment is split as it settles. Costs are covered, and 85% of the profit lands in your account.</span></p></div>
+      </div>
+      <div class="card raise stack ap-s5" id="profitCalc">
+        <h3>Estimate your share</h3>
+        <p class="muted small">Move the sliders to see how a month of client payments splits. This is an illustration; your real costs depend on the services sold.</p>
+        <div><label class="lbl" for="pcRev">Client payments in a month <b id="pcRevV">£10,000</b></label><input type="range" id="pcRev" min="1000" max="100000" step="500" value="10000"></div>
+        <div><label class="lbl" for="pcCost">Costs of delivering them <b id="pcCostV">£4,000</b></label><input type="range" id="pcCost" min="0" max="100000" step="500" value="4000"></div>
+        <div class="kv"><span>Profit after costs</span><b id="pcProfit">£6,000</b></div>
+        <div class="kv"><span>Your 85% share</span><b id="pcYou" class="ap-s6">£5,100</b></div>
+        <div class="kv"><span>Accountapoint 15%</span><b id="pcUs">£900</b></div>
+        <button class="btn btn-p ap-s7" type="button" data-interest="reseller" data-action="apInterest">Apply to resell</button>
+        <p class="muted small ap-s8"><span class="pill p-warn ws">Working on set up</span> Payouts start once set up is complete. Leave your email and we will be in touch.</p>
+      </div>
+    </div>
+    <div class="card ap-s9" id="acquisition">
+      <div class="stack ap-s10"><h3>Ready to step back instead?</h3><p class="muted small">We also buy practices: one times recurring turnover, 40% on completion and 60% over two years, with a two-year handover role. Terms are indicative and individually negotiated.</p></div>
+      <div class="copyline"><span>info@accountapoint-ai.com</span><button class="fbtn" type="button" data-copy="info@accountapoint-ai.com">Copy</button></div>
+    </div>
+  </div>
+</section>
+
+<!-- WHAT YOUR CLIENTS GET -->
+<section class="sec" id="services">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><p class="eyebrow">What you can sell</p><h2>Six jobs your clients need. All under your name.</h2></div>
+      <p class="lede">Clients pick what they need now and add the rest later. Everything runs through the same portal, checkout and invoice, branded as yours.</p>
+    </div>
+    <div class="svc6">
+      <a class="s6" href="#what-we-do"><figure class="ph" data-label="Formation"><div class="grid-fx"></div><img alt="Glass office towers" loading="lazy" data-ph="towers"></figure><div class="s6-b"><h3>Start a company</h3><p>Formed, registered office, ID checks and a business account. In the UK or Guernsey.</p><span class="s6-p" data-offer-text="formation">£249 one-off</span></div></a>
+      <a class="s6" href="#what-we-do"><figure class="ph" data-label="Payroll"><div class="grid-fx"></div><img alt="Site crew in high-visibility workwear" loading="lazy" data-ph="crew"></figure><div class="s6-b"><h3>Pay their people</h3><p>Payslips, HMRC filing and pensions, including shifts, site allowances and wage cards for larger teams.</p><span class="s6-p" data-offer-text="payroll_payslip">£2 per payslip</span></div></a>
+      <a class="s6" href="#what-we-do"><figure class="ph" data-label="Expenses"><div class="grid-fx"></div><img alt="A printed receipt" loading="lazy" data-ph="receipt"></figure><div class="s6-b"><h3>Control spending</h3><p>Snap a receipt, AI reads it, the client approves it, and it is repaid with payroll.</p><span class="s6-p">Included in the portal</span></div></a>
+      <a class="s6" href="#what-we-do"><figure class="ph" data-label="Accounts &amp; tax"><div class="grid-fx"></div><img alt="Person pointing at a calculator" loading="lazy" data-ph="calc"></figure><div class="s6-b"><h3>Stay compliant</h3><p>Bookkeeping, VAT, year-end accounts and every deadline tracked before it is due.</p><span class="s6-p">Monthly price</span></div></a>
+      <a class="s6" href="#card"><figure class="ph" data-label="Account &amp; card"><div class="grid-fx"></div><img alt="Card payment on a terminal" loading="lazy" data-ph="card"></figure><div class="s6-b"><h3>Bank and pay</h3><p>A business account with the Accountapoint Visa card, funding, and one screen to pay wages and suppliers.</p><span class="s6-p" data-offer-text="account_card">£14.99 a month</span></div></a>
+      <a class="s6" href="#what-we-do"><figure class="ph" data-label="Digital &amp; office"><div class="grid-fx"></div><img alt="Founders working on a laptop" loading="lazy" data-ph="startup"></figure><div class="s6-b"><h3>Get set up online</h3><p>Domain, website, business email and a phone number, on the same invoice.</p><span class="s6-p" data-offer-text="addon_online">£22 a month</span></div></a>
+    </div>
+    <p class="swipe-hint" aria-hidden="true">Swipe for more services →</p>
+    <div class="row ap-s11"><a class="btn btn-s" href="#what-we-do">How each service works</a><a class="btn btn-s" href="#full-list">Every service, by area</a></div>
+  </div>
+</section>
+
+<!-- SAMPLE RESELLER SITE -->
+<section class="sec showcase" id="sample">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><h2>A preview of your branded client site.</h2></div>
+      <p class="lede">A sales site, checkout, invoices and portal in your branding. Here it is for one of our own practices, DBS Corporate Accountants in Liverpool. Apart from the card itself, clients never see the Accountapoint name.</p>
+    </div>
+    <p class="sample-note">Illustrative website preview. To use Accountapoint's tools, <a href="/accountants.html#rooms-h">explore the practice desk</a> or <a href="/portal.html">sign in</a>.</p>
+    <div class="mock rs" role="img" aria-label="Non-interactive website preview for DBS Corporate Accountants">
+      <div class="mock-bar"><i></i><i></i><i></i><span class="ap-s12">DBS Corporate Accountants · sample</span></div>
+      <div class="rs-body">
+        <div class="rs-nav"><span class="rs-logo dbs-mini">DBS Corporate Accountants</span><span class="rs-links" aria-hidden="true">Website preview</span></div>
+        <div class="rs-hero"><div><small>DBS Corporate Accountants · Liverpool</small><b>Your back office, handled in Liverpool.</b><span>Company setup, payroll, VAT and a business account with a card. One login, one invoice.</span></div></div>
+        <div class="rs-grid">
+          <div data-offer="payroll_payslip"><small>Payroll</small><b>£2</b><span>per payslip</span></div>
+          <div data-offer="account_card"><small>Account &amp; card</small><b>£14.99</b><span>a month</span></div>
+          <div data-offer="formation"><small>New company</small><b>£249</b><span>all in</span></div>
+          <div data-offer="addon_books"><small>Bookkeeping &amp; VAT</small><b>£149</b><span>a month</span></div>
         </div>
-        <div class="starters" data-starters>
-          <button type="button">I want to start a limited company</button>
-          <button type="button">I need payroll for my staff</button>
-          <button type="button">I'm looking for business insurance</button>
+      </div>
+    </div>
+    <div class="row ap-s2"><span class="ap-s13">Sample with demo data. Prices shown are Accountapoint list prices.</span><button class="btn btn-g" type="button" data-interest="reseller" data-action="apInterest">Ask about a branded site</button></div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="sec" id="pricing">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><p class="eyebrow">Pricing</p><h2>Clear list prices, and no plan setup fees.</h2></div>
+      <p class="lede">These are the prices your clients pay, shown under your brand. Prices exclude VAT. Forming a new company is a one-off <span data-offer-text="formation" data-offer-fmt="amount">£249</span>. <span data-offer-tbc hidden>Prices marked "to be confirmed" are the starting point and will be confirmed before you sign up.</span> Every bundle includes the client portal, an adviser and rewards on payments.</p>
+    </div>
+    <div class="plans">
+      <div class="plan" data-offer="account_card"><span class="plan-k">Account &amp; card</span><div class="plan-p"><b>£14.99</b><span>/ month</span></div><p class="plan-s">Business account with the Accountapoint Visa card · <b class="ap-s17">Working on set up</b></p><p>For any client who wants one account and card for the business.</p>
+        <ul><li>UK business account</li><li>Accountapoint Visa debit card</li><li>Staff and wage cards for 20+ employees</li><li>Pay by bank, card, Apple Pay and Google Pay</li></ul><button class="btn btn-s" type="button" data-interest="card" data-action="apInterest">Register interest</button></div>
+      <div class="plan" data-offer="plan_launch"><span class="plan-k">Launch</span><div class="plan-p"><b>£109</b><span>/ month</span></div><p class="plan-s">+ <span data-offer-text="formation" data-offer-fmt="amount">£249</span> one-off to form the company</p><p>For new companies that want to open for business properly.</p>
+        <ul><li>UK limited company and registered office</li><li>Business account set up</li><li>Business phone number</li><li>Domain name</li><li>Compliance calendar</li></ul><a class="btn btn-s" href="/onboarding.html">Choose Launch</a></div>
+      <div class="plan hot" data-offer="plan_employer"><span class="plan-tag">Most popular</span><span class="plan-k">Employer</span><div class="plan-p"><b>£45</b><span>/ month</span></div><p class="plan-s">+ <span data-offer-text="payroll_payslip" data-offer-fmt="amount">£2</span> per wage slip</p><p>For businesses with staff on payroll, from one person to hundreds.</p>
+        <ul><li>Payroll, HMRC filing and pensions</li><li>Expenses with AI receipt reading</li><li>Payments hub with two-step approval</li><li>3 points per £1 + 3% cashback (subject to confirmation)</li><li>Named payroll adviser</li></ul><a class="btn btn-p" href="/onboarding.html">Choose Employer</a></div>
+      <div class="plan" data-offer="plan_growth"><span class="plan-k">Growth</span><div class="plan-p"><b>£244</b><span>/ month</span></div><p class="plan-s">Add to Employer or use on its own</p><p>For owners who want monthly numbers to run the business on.</p>
+        <ul><li>Bookkeeping and VAT returns</li><li>Monthly management accounts</li><li>CRM setup</li><li>Customer credit checks</li><li>Quarterly review call</li></ul><a class="btn btn-s" href="/onboarding.html">Choose Growth</a></div>
+      <div class="plan"><span class="plan-k">International</span><div class="plan-p"><b>Quote</b></div><p class="plan-s">Priced within one working day</p><p>For staff, customers or structures outside the UK.</p>
+        <ul><li>Global payroll through local partners</li><li>Permanent establishment review</li><li>Guernsey companies</li><li>Multi-currency accounts</li></ul><a class="btn btn-s" href="#advisor">Get a quote</a></div>
+    </div>
+    <p class="swipe-hint" aria-hidden="true">Swipe for more plans →</p>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="sec" id="faq">
+  <div class="wrap ap-s25">
+    <p class="eyebrow">Questions</p>
+    <h2 class="ap-s26">The short answers.</h2>
+    <div class="faq">
+      <details><summary>Will my clients see Accountapoint?</summary><p>No. Your sales site, checkout, invoices and client portal carry your brand. Accountapoint sells only through resellers, so clients deal with you.</p></details>
+      <details><summary>How am I paid?</summary><p>We are working on setting this up. Once live, every client payment is taken for you. As each payment settles, the costs of delivering the service come off and 85% of the profit is paid straight to your account, with a statement showing each split.</p></details>
+      <details><summary>How do my clients pay?</summary><p>We are working on setting this up. Once live, in your branded checkout, with pay by bank first, then card, Apple Pay or Google Pay. Every invoice includes a payment link, and monthly services are billed as a subscription.</p></details>
+      <details><summary>What does the business account and card cost?</summary><p>We are working on setting this up. It will be <span data-offer-text="account_card">£14.99 a month</span> for a business account with the Accountapoint Visa debit card. Payroll stays at £2 per wage slip.</p></details>
+      <details><summary>Can staff have cards, or be paid onto one?</summary><p>We are working on setting this up. Once live, yes, for businesses with more than 20 employees. Staff cards have limits set per person. Wages can be paid onto a wage card only if each employee agrees.</p></details>
+      <details><summary>How do the rewards work?</summary><p>Every eligible pound paid through the portal earns 3 reward points plus 3% cashback (rates subject to confirmation), credited when the payment settles. HMRC tax payments are excluded. Points can be used for flights and hotels in the concierge.</p></details>
+      <details><summary>Which jurisdictions do you cover?</summary><p>The UK and Guernsey.</p></details>
+    </div>
+    <p class="ap-s2"><a href="#what-we-do">More about how it works →</a></p>
+  </div>
+</section>
+
+<!-- TEAM + CONTACT -->
+<section class="sec" id="contact">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><p class="eyebrow">Talk to us</p><h2>Apply to resell. Or just ask.</h2><p class="lede">Tell us about your practice and the clients you look after. We will set out the programme, the costs behind each service and how your profit share is paid.</p></div>
+      <figure class="ph ap-s27" data-label="Manchester · London · Cardiff · Glasgow"><div class="grid-fx"></div><img alt="Two business people shaking hands across a desk" loading="lazy" data-ph="handshake"></figure>
+    </div>
+    <div class="grid-3">
+      <div class="card person"><div class="av">DL</div><div><h3>Daniel Lamont</h3><p class="role">Accounting &amp; Practice</p><p class="muted small">Glasgow-based accountant who has spent his career in practice. Leads the reseller programme and practice acquisitions.</p></div></div>
+      <div class="card person"><div class="av">AM</div><div><h3>Andrew McCulley</h3><p class="role">Finance &amp; Banking</p><p class="muted small">Structured finance specialist who has funded major infrastructure projects internationally. Leads banking, payments and treasury.</p></div></div>
+      <div class="card stack"><h3>Become a reseller</h3><p class="muted small">For accountancy practices that want to sell the full back office under their own brand.</p><button class="btn btn-p btn-sm ap-s7" type="button" data-interest="reseller" data-action="apInterest">Register your interest</button><div class="copyline"><span>info@accountapoint-ai.com</span><button class="fbtn" type="button" data-copy="info@accountapoint-ai.com">Copy</button></div></div>
+    </div>
+  </div>
+</section>
+</div>
+
+<!-- MORE PAGE: the product in full (checkout, card, platform, rewards, funding, quote). Keeps the home page to a readable length; every nav link to these sections routes here. -->
+<span id="the-product"></span>
+<div id="morePage" role="region" aria-label="The product in full" hidden>
+<!-- CHECKOUT -->
+<section class="sec" id="checkout">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><p class="eyebrow">Checkout and payments</p><h2>Every client payment, taken for you.</h2><span class="pill p-warn ws">Working on set up</span></div>
+      <p class="lede">Clients pay in your branded checkout. Pay by bank comes first because it is instant and carries no card fees; card, Apple Pay and Google Pay are there too. Each payment is split automatically as it settles.</p>
+    </div>
+    <div class="grid-2 ap-s4">
+      <div class="co" id="coDemo">
+        <div class="co-h"><span class="rs-logo dbs-mini">DBS Corporate Accountants</span><span class="pill p-mute">Demo</span></div>
+        <div class="co-amt"><small>Invoice INV-1042 · October payroll</small><b>£318.00</b></div>
+        <div class="co-methods" role="radiogroup" aria-label="Payment method">
+          <button type="button" role="radio" aria-checked="true" data-m="bank" data-action="apPay"><span class="co-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10l9-6 9 6M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 21h18"/></svg></span><span><b>Pay by bank</b><em>Instant · no card fees · recommended</em></span></button>
+          <button type="button" role="radio" aria-checked="false" data-m="card" data-action="apPay"><span class="co-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M7 15h4"/></svg></span><span><b>Card</b><em>Debit or credit card</em></span></button>
+          <button type="button" role="radio" aria-checked="false" data-m="apple" data-action="apPay"><span class="co-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg></span><span><b>Apple Pay</b><em>On Safari and Apple devices</em></span></button>
+          <button type="button" role="radio" aria-checked="false" data-m="google" data-action="apPay"><span class="co-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg></span><span><b>Google Pay</b><em>On Chrome and Android</em></span></button>
         </div>
-        <form class="chat-form" data-form>
-          <label for="chat-input" class="visually-hidden">Your message</label>
-          <textarea id="chat-input" rows="2" maxlength="2000" placeholder="Type your question…" required></textarea>
-          <button type="submit" class="btn">Send</button>
+        <button class="btn btn-p co-pay" type="button" id="coPay" data-interest="checkout" data-action="apInterest">Pay £318.00 by bank</button>
+        <p class="co-fine">Working on set up. No payment is taken here; tap pay to register your interest in checkout.</p>
+      </div>
+      <div class="stack ap-s5">
+        <div class="feat ap-s14">
+          <div><b>Embedded checkout</b><p>Sits inside your site, so clients never leave your brand to pay.</p></div>
+          <div><b>Payment links in invoices</b><p>Every invoice you send carries a link to pay it, by bank or card, in one tap.</p></div>
+          <div><b>Subscriptions</b><p>Monthly services such as payroll, bookkeeping and the business account are billed automatically.</p></div>
+          <div><b>Automatic profit splits</b><p>Costs come off each settled payment and 85% of the profit is paid to you, with a statement for every split.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- THE ACCOUNTAPOINT CARD -->
+<section class="sec" id="card">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><p class="eyebrow">The Accountapoint card</p><h2>One card. For the business, the team and the wages.</h2><span class="pill p-warn ws">Working on set up</span></div>
+      <p class="lede">A business account with a Visa debit card, <span data-offer-text="account_card">£14.99 a month</span>. Business, staff and wage cards are all the same Accountapoint card, printed with the cardholder's name and the company's name.</p>
+    </div>
+    <div class="card-row">
+      <figure class="card-fig">
+        <div class="apcard" role="img" aria-label="Accountapoint business card for Sarah Halden, Halden Civil Engineering Ltd">
+          <div class="apc-top"><span class="apc-logo"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M8 52 C18 24, 30 12, 52 10" stroke="#7E9BB4" stroke-width="5.5" fill="none" stroke-linecap="round"/><path d="M14 54 L30 16 L46 54 L38 54 L30 34 L22 54 Z" fill="#17375E"/><rect x="24" y="42" width="12" height="5.5" fill="#17375E"/><circle cx="52" cy="14" r="7" fill="#3FA9E8"/></svg><b>Accounta<span>point</span></b></span><span class="apc-type">Business</span></div>
+          <div class="apc-mid"><span class="apc-chip"></span><svg class="apc-nfc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M8 7.5a6 6 0 0 1 0 9M11.5 5a9.5 9.5 0 0 1 0 14M15 2.5a13 13 0 0 1 0 19"/></svg></div>
+          <div class="apc-num">•••• •••• •••• 4821</div>
+          <div class="apc-foot"><span class="apc-names"><b>SARAH HALDEN</b><span>HALDEN CIVIL ENGINEERING LTD</span></span><span class="apc-net">Debit</span></div>
+        </div>
+        <figcaption><b>Business card</b><span>For directors and the business account. <span data-offer-text="account_card">£14.99 a month</span> with the account.</span></figcaption>
+      </figure>
+      <figure class="card-fig">
+        <div class="apcard" role="img" aria-label="Accountapoint staff card for James Okafor, Halden Civil Engineering Ltd">
+          <div class="apc-top"><span class="apc-logo"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M8 52 C18 24, 30 12, 52 10" stroke="#7E9BB4" stroke-width="5.5" fill="none" stroke-linecap="round"/><path d="M14 54 L30 16 L46 54 L38 54 L30 34 L22 54 Z" fill="#17375E"/><rect x="24" y="42" width="12" height="5.5" fill="#17375E"/><circle cx="52" cy="14" r="7" fill="#3FA9E8"/></svg><b>Accounta<span>point</span></b></span><span class="apc-type">Staff</span></div>
+          <div class="apc-mid"><span class="apc-chip"></span><svg class="apc-nfc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M8 7.5a6 6 0 0 1 0 9M11.5 5a9.5 9.5 0 0 1 0 14M15 2.5a13 13 0 0 1 0 19"/></svg></div>
+          <div class="apc-num">•••• •••• •••• 3307</div>
+          <div class="apc-foot"><span class="apc-names"><b>JAMES OKAFOR</b><span>HALDEN CIVIL ENGINEERING LTD</span></span><span class="apc-net">Debit</span></div>
+        </div>
+        <figcaption><b>Staff card</b><span>For businesses with more than 20 employees. Limits set per person, receipts captured as they spend.</span></figcaption>
+      </figure>
+      <figure class="card-fig">
+        <div class="apcard" role="img" aria-label="Accountapoint wage card for Priya Natarajan, Halden Civil Engineering Ltd">
+          <div class="apc-top"><span class="apc-logo"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M8 52 C18 24, 30 12, 52 10" stroke="#7E9BB4" stroke-width="5.5" fill="none" stroke-linecap="round"/><path d="M14 54 L30 16 L46 54 L38 54 L30 34 L22 54 Z" fill="#17375E"/><rect x="24" y="42" width="12" height="5.5" fill="#17375E"/><circle cx="52" cy="14" r="7" fill="#3FA9E8"/></svg><b>Accounta<span>point</span></b></span><span class="apc-type">Wages</span></div>
+          <div class="apc-mid"><span class="apc-chip"></span><svg class="apc-nfc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M8 7.5a6 6 0 0 1 0 9M11.5 5a9.5 9.5 0 0 1 0 14M15 2.5a13 13 0 0 1 0 19"/></svg></div>
+          <div class="apc-num">•••• •••• •••• 9156</div>
+          <div class="apc-foot"><span class="apc-names"><b>PRIYA NATARAJAN</b><span>HALDEN CIVIL ENGINEERING LTD</span></span><span class="apc-net">Debit</span></div>
+        </div>
+        <figcaption><b>Wage card</b><span>For businesses with more than 20 employees. Wages are paid onto the card only if each employee agrees.</span></figcaption>
+      </figure>
+    </div>
+    <p class="swipe-hint" aria-hidden="true">Swipe for staff and wage cards →</p>
+    <div class="ws-bar"><p><b>Working on set up.</b> Cards are not available to order yet. Leave your email and we will tell you as soon as they are.</p><button class="btn btn-p" type="button" data-interest="card" data-action="apInterest">Tell me when cards are ready</button></div>
+    <div class="grid-3 dispatch ap-s15">
+      <div class="card stack ap-s16"><h3>Sent to a verified address</h3><p class="muted small">Every physical card goes only to an address we have checked against the cardholder's identity.</p></div>
+      <div class="card stack ap-s16"><h3>Tracked delivery</h3><p class="muted small">Cards travel by tracked post, so the client and you can see where each one is.</p></div>
+      <div class="card stack ap-s16"><h3>Activated on arrival</h3><p class="muted small">A card works only once the cardholder activates it, so a lost envelope cannot be spent.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS + PORTAL -->
+<section class="sec showcase" id="platform">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><p class="eyebrow">The client portal</p><h2>Your clients run it from their phone.</h2></div>
+      <p class="lede">We move everything across for your clients. After that, their back office is a few approvals a month in a portal that carries your name.</p>
+    </div>
+    <div class="grid-2 ap-s18">
+      <div class="mock" role="img" aria-label="Preview of the client portal home screen">
+        <div class="mock-bar"><i></i><i></i><i></i><span class="ap-s12">DBS client portal</span></div>
+        <div class="mock-body">
+          <div class="mock-side"><span class="on">Home</span><span>Pay</span><span>Cards</span><span>Company</span><span>Account</span></div>
+          <div class="mock-main">
+            <div class="mock-tiles">
+              <div class="mock-tile"><small>Ready to pay</small><b>£108k</b></div>
+              <div class="mock-tile"><small>Cards active</small><b>24</b></div>
+              <div class="mock-tile"><small>On track</small><b>6 / 7</b></div>
+            </div>
+            <div class="mock-row"><span>Approve October payroll · 40 slips</span><span class="pill p-warn">Action</span></div>
+            <div class="mock-row"><span>VAT return Q3 · due 7 Nov</span><span class="pill p-info">Prepared</span></div>
+            <div class="mock-row"><span>Wages paid to 22 wage cards</span><span class="pill p-ok">Paid</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="stack ap-s19">
+        <div class="steps">
+          <div><span class="n">01</span><p><b>Price the client</b><span>Use the quick quote below or our pricing sheet.</span></p></div>
+          <div><span class="n">02</span><p><b>Send one checkout link</b><span>The client signs up and pays in your branded checkout.</span></p></div>
+          <div><span class="n">03</span><p><b>We do the switch</b><span>Payroll history, ledgers, documents and bank links, moved by us.</span></p></div>
+          <div><span class="n">04</span><p><b>They run it from the portal</b><span>Approve, pay, issue cards and track deadlines.</span></p></div>
+        </div>
+        <div class="row"><a class="btn btn-sig" href="/onboarding.html">Get started</a><span class="ap-s13">Sample company, no sign-up</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REWARDS -->
+<section class="sec" id="rewards">
+  <div class="wrap">
+    <div class="grid-2 ap-s20">
+      <div class="stack ap-s19">
+        <p class="eyebrow">Rewards</p>
+        <h2>Your clients pay their bills. They earn on every pound.</h2>
+        <p class="lede">Every eligible pound a client pays through the portal earns <b class="rw-avios">3</b> reward points, plus <b class="rw-cash">3%</b> cashback, subject to confirmation. Points can go towards flights and hotels through the portal's concierge.</p>
+        <div class="card stack ap-s21">
+          <div><label class="lbl" for="rwSpend">Monthly payments through the portal <b id="rwSpendV">£25,000</b></label><input type="range" id="rwSpend" min="1000" max="250000" step="1000" value="25000"></div>
+          <div class="kv"><span>Points a year</span><b id="rwA">900,000</b></div>
+          <div class="kv"><span>Cashback a year</span><b id="rwC">£9,000</b></div>
+        </div>
+        <p class="note ap-s22">Tax payments to HMRC are excluded. Reward rates are subject to confirmation, and the figures above are an illustration. Rewards are credited when a payment settles and are subject to the rewards terms.</p>
+      </div>
+      <div class="collage">
+        <figure class="ph c1" data-label="Points on flights"><div class="grid-fx"></div><img alt="View of clouds from an aircraft window" loading="lazy" data-ph="travel"></figure>
+        <figure class="ph c2" data-label="Hotel stays"><div class="grid-fx"></div><img alt="Hotel bedroom with garden view" loading="lazy" data-ph="hotel"></figure>
+        <figure class="ph c3" data-label="City breaks"><div class="grid-fx"></div><img alt="Brooklyn Bridge and the New York skyline" loading="lazy" data-ph="nyc"></figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FUNDING CHECK -->
+<section class="sec" id="ready-to-trade">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><p class="eyebrow">Ready to Trade package</p><h2>A new client's whole business, ready to trade in your name.</h2></div>
+      <p class="lede">One package your practice sells under its own brand. A new client leaves with the company set up, a website, a portal, payroll and bookkeeping in place, so they can start trading while you keep the relationship and the ongoing fees.</p>
+    </div>
+    <div class="grid-3">
+      <div class="card stack"><h3>Company and compliance</h3><p class="muted small">Company formation, registered office and Companies House filings, with the deadlines tracked for you.</p></div>
+      <div class="card stack"><h3>Website and portal</h3><p class="muted small">A branded website and a client portal carrying your practice name, built and hosted for you.</p></div>
+      <div class="card stack"><h3>Payroll and pensions</h3><p class="muted small">Pay runs, payslips, pensions enrolment and the year-end forms, for clients with staff.</p></div>
+      <div class="card stack"><h3>Bookkeeping and VAT</h3><p class="muted small">Receipts and bank feeds sorted, VAT worked out, and invoices chased so clients get paid sooner.</p></div>
+      <div class="card stack"><h3>Maya, the assistant</h3><p class="muted small">An assistant on the client's site that answers questions and passes real enquiries to you.</p></div>
+      <div class="card stack"><h3>Claims, loans and grants</h3><p class="muted small">The funding check above, so each client is looked at for what they may be owed or able to borrow.</p></div>
+    </div>
+    <p class="muted small ap-s23">What goes in each package is agreed per client, and every part is confirmed as available before it is promised. Prices are set with you, not published here.</p>
+    <p class="ap-s23"><button class="btn btn-p" type="button" data-interest="readytotrade" data-action="apInterest">Ask about the package</button></p>
+  </div>
+</section>
+
+<section class="sec" id="funding">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><p class="eyebrow">Claims, loans and grants</p><h2>Find out what a client may be owed or able to borrow.</h2></div>
+      <p class="lede">For your own clients or for you. We look at the business, list the claims, loans and grants worth checking, and tell you what we need to confirm each one. Nothing is filed and nothing is charged.</p>
+    </div>
+    <div class="grid-3">
+      <div class="card stack"><h3>Claims</h3><p class="muted small">Corporation tax, capital allowances and VAT checks across your clients' filed accounts, plus R&amp;D claim preparation and an import duty audit from a client's customs export. Every figure is indicative and comes with its working and what is needed to confirm it.</p></div>
+      <div class="card stack"><h3>Loans</h3><p class="muted small">Start-up and growth lending, including government-backed schemes, matched to the size and age of the business.</p></div>
+      <div class="card stack"><h3>Grants</h3><p class="muted small">Open grant schemes whose area covers the client's registered address and that take private businesses, with closing dates and the scheme conditions still to check.</p></div>
+    </div>
+    <p class="muted small ap-s23">These are the areas we check, not a promise of eligibility. Rules and funds change, so every route is confirmed against the current scheme before anything is claimed or applied for.</p>
+    <p class="muted small ap-s1">Specialist routes we can introduce: HMRC customs duty recovery, Leyton SME Recover for research and development and capital allowance claims, and Begbies Traynor for corporate recovery and rescue. Leyton and Begbies Traynor are independent firms and make their own decisions.</p>
+    <p class="ap-s23"><button class="btn btn-p" type="button" data-interest="funding" data-action="apInterest">Check a client</button></p>
+  </div>
+</section>
+
+<!-- QUICK QUOTE -->
+<section class="sec" id="advisor">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><p class="eyebrow">Quick quote · 30 seconds</p><h2>Price a client in four taps.</h2></div>
+      <p class="lede">Answer for one of your clients, or for your own business. The price updates as you go, and we only ask for details when you want the quote sent.</p>
+    </div>
+    <div class="qq">
+      <div class="qq-form" id="qqForm">
+        <fieldset class="qq-q"><legend><span class="qq-n">1</span>Where is the business today?</legend>
+          <div class="qq-chips" data-q="stage">
+            <button type="button" data-action="apQ" data-v="new" aria-pressed="false">Starting a new company</button>
+            <button type="button" data-action="apQ" data-v="trading" aria-pressed="true">Already trading</button>
+          </div></fieldset>
+        <fieldset class="qq-q"><legend><span class="qq-n">2</span>How many people do you pay?</legend>
+          <div class="qq-chips" data-q="staff">
+            <button type="button" data-action="apQ" data-v="0" aria-pressed="false">None yet</button>
+            <button type="button" data-action="apQ" data-v="3" aria-pressed="false">1–5</button>
+            <button type="button" data-action="apQ" data-v="13" aria-pressed="true">6–20</button>
+            <button type="button" data-action="apQ" data-v="35" aria-pressed="false">21–50</button>
+            <button type="button" data-action="apQ" data-v="120" aria-pressed="false">51–200</button>
+            <button type="button" data-action="apQ" data-v="250" aria-pressed="false">200+</button>
+          </div>
+          <div class="qq-chips qq-sm" data-q="freq" id="qqFreq"><span class="qq-sub">Paid</span>
+            <button type="button" data-action="apQ" data-v="1" aria-pressed="true">Monthly</button>
+            <button type="button" data-action="apQ" data-v="2.17" aria-pressed="false">Fortnightly</button>
+            <button type="button" data-action="apQ" data-v="4.33" aria-pressed="false">Weekly</button>
+          </div></fieldset>
+        <fieldset class="qq-q"><legend><span class="qq-n">3</span>What would you like off your plate? <span class="qq-hint">Pick any</span></legend>
+          <div class="qq-tiles" data-q="needs"><button type="button" data-action="apQ" data-v="payroll" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.5 3.4-5.5 6.5-5.5s5.7 2 6.5 5.5M16 4.5a3.5 3.5 0 0 1 0 7M18.5 14.8c1.6.8 2.7 2.6 3 5.2"/></svg><span>Paying staff</span></button><button type="button" data-action="apQ" data-v="expenses" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2h12v20l-3-2-3 2-3-2-3 2z"/><path d="M9 7h6M9 11h6M9 15h4"/></svg><span>Expenses & receipts</span></button><button type="button" data-action="apQ" data-v="books" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 11h8M8 15h3M14 15h2"/></svg><span>Bookkeeping & VAT</span></button><button type="button" data-action="apQ" data-v="admin" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V5a1 1 0 0 1 1-1h9v17M14 9h5a1 1 0 0 1 1 1v11M8 8h2M8 12h2M8 16h2"/></svg><span>Company admin & filings</span></button><button type="button" data-action="apQ" data-v="banking" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10l9-6 9 6M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 21h18"/></svg><span>Business account &amp; card</span></button><button type="button" data-action="apQ" data-v="online" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg><span>Website, email & phone</span></button><button type="button" data-action="apQ" data-v="abroad" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.5 21l1.5-6.5L5 12 3 9.5l1.5-.5 4 1.5L16 4.5a2 2 0 0 1 3 0 2 2 0 0 1 0 3L13.5 15 15 19l-.5 1.5L12 18.5"/></svg><span>Staff or work abroad</span></button></div></fieldset>
+        <fieldset class="qq-q"><legend><span class="qq-n">4</span>Roughly how much do you pay out each month? <span class="qq-hint">Wages, suppliers, bills</span></legend>
+          <div class="qq-chips" data-q="spend">
+            <button type="button" data-action="apQ" data-v="5000" aria-pressed="false">Under £10k</button>
+            <button type="button" data-action="apQ" data-v="30000" aria-pressed="false">£10k–£50k</button>
+            <button type="button" data-action="apQ" data-v="100000" aria-pressed="true">£50k–£150k</button>
+            <button type="button" data-action="apQ" data-v="250000" aria-pressed="false">£150k+</button>
+          </div></fieldset>
+      </div>
+      <aside class="qq-out" aria-live="polite">
+        <div id="qqPrice">
+          <p class="qq-k">Your estimate</p>
+          <div class="qq-big"><b id="qqMo">£0</b><span>/ month</span></div>
+          <p class="qq-one" id="qqOne"></p>
+          <ul class="qq-lines" id="qqLines"></ul>
+          <div class="qq-rw"><div><small>Points a year</small><b id="qqAv">0</b></div><div><small>Cashback a year</small><b id="qqCb">£0</b></div></div>
+          <p class="qq-fine">Reward rates are subject to confirmation.</p>
+          <p class="qq-net" id="qqNet"></p>
+          <button class="btn btn-sig qq-cta" type="button" id="qqNext" data-action="apQNext">Send me this quote</button>
+          <p class="qq-fine">Prices exclude VAT. Forming a new company is a one-off <span data-offer-text="formation" data-offer-fmt="amount">£249</span>; there are no plan setup fees or minimum payroll term.</p>
+        </div>
+        <form id="qqContact" action="/onboarding.html" method="get" hidden novalidate>
+          <p class="qq-k">Where should we send it?</p>
+          <div class="qq-f"><label for="qqName">Your name</label><input class="field" id="qqName" autocomplete="name"></div>
+          <div class="qq-f"><label for="qqCo">Company name <span>(optional)</span></label><input class="field" id="qqCo" autocomplete="organization"></div>
+          <div class="qq-f"><label for="qqEmail">Email</label><input class="field" id="qqEmail" type="email" autocomplete="email"></div>
+          <div class="qq-f"><label for="qqPhone">Mobile <span>(for a quick call)</span></label><input class="field" id="qqPhone" type="tel" autocomplete="tel" inputmode="tel"></div>
+          <div class="qq-f"><label>Best time to call</label><div class="qq-chips qq-sm on-dark" data-q="time"><button type="button" data-action="apQ" data-v="Morning" aria-pressed="true">Morning</button><button type="button" data-action="apQ" data-v="Afternoon" aria-pressed="false">Afternoon</button><button type="button" data-action="apQ" data-v="Email only" aria-pressed="false">Email only</button></div></div>
+          <label class="agree" for="qqAgree"><input type="checkbox" id="qqAgree" name="consent" required> <span>I agree to Accountapoint contacting me about this enquiry. See our <a href="privacy.html">privacy notice</a>.</span></label>
+          <p class="qq-err" id="qqErr"></p>
+          <div class="row"><button class="btn btn-g btn-sm" type="button" id="qqBack">← Back</button><button class="btn btn-sig ap-s24" type="submit">Send my quote</button></div>
         </form>
-        <p class="small">AI answers can be wrong and are not legal, tax or financial advice. Please don't share bank, card or ID details here. <a href="#privacy">How we use your messages</a>. <button type="button" class="link" data-reset>Start again</button></p>
+        <div id="qqDone" hidden></div>
+      </aside>
+      <button class="qq-bar" id="qqBar" type="button" hidden><span>Your estimate <b id="qqBarMo">£0</b> / month</span><span>See quote ↓</span></button>
+    </div>
+  </div>
+</section>
+
+</div>
+
+<!-- ============ WHAT WE DO PAGE ============ -->
+<span id="what-we-do"></span>
+<div id="whatPage" role="region" aria-labelledby="wwdH" hidden>
+<section class="hero">
+  <div class="wrap hero-grid ap-s28">
+    <div>
+      <p class="eyebrow">What we do</p>
+      <h2 class="wwd-h ap-s29" id="wwdH">We run the back office, so you can <em>run the business.</em></h2>
+      <p class="lede">Accountapoint sets up, runs and keeps compliant all the administration a UK business has to do: the company itself, payroll, expenses, bookkeeping, tax filings, banking, payments and the digital basics. We sell it only through accountants, so your clients get one adviser, one portal and one invoice, all in your name.</p>
+      <div class="hero-ctas"><a class="btn btn-sig" href="#wwd-services">See what each service does</a><a class="btn btn-g" href="/onboarding.html">Get started</a></div>
+    </div>
+    <figure class="ph ap-s30" data-label="One adviser · one portal · one invoice"><div class="grid-fx"></div><img alt="Two people reviewing documents and charts at a table" loading="eager" data-ph="meeting"></figure>
+  </div>
+</section>
+
+<section class="sec ap-s3">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><p class="eyebrow">The problem</p><h2>Running a company comes with a second job nobody applied for.</h2></div>
+      <p class="lede">Every UK company carries the same list of obligations, whatever it sells. Most directors meet them by stitching together separate suppliers, each with its own login, contract, renewal date and support line. The work falls between them, and the director becomes the one joining the dots.</p>
+    </div>
+    <div class="compare">
+      <div class="cmp-col">
+        <div class="cmp-h"><span class="pill p-crit">Without us</span><b>Eight relationships to manage</b></div>
+        <ul class="cmp-list">
+          <li><b>Formation agent</b><span>Company, registered office, then you are on your own</span></li>
+          <li><b>Bank</b><span>Separate onboarding, the same documents again</span></li>
+          <li><b>Payroll bureau or software</b><span>Per-employee licences, HMRC filing to check yourself</span></li>
+          <li><b>Pension provider</b><span>Contribution files uploaded by hand every month</span></li>
+          <li><b>Expenses app</b><span>Another subscription, receipts rekeyed into the ledger</span></li>
+          <li><b>Bookkeeper and accountant</b><span>Year-end scramble for missing paperwork</span></li>
+          <li><b>Company secretary</b><span>Confirmation statements and changes, often forgotten</span></li>
+          <li><b>Web, phone and email providers</b><span>Three more renewals and three more bills</span></li>
+        </ul>
       </div>
-    </section>
-
-    <section id="tools" class="wrap" aria-labelledby="tools-h">
-      <h2 id="tools-h">Our services</h2>
-      <div class="grid">
-        <article class="card" data-product="formation"><h3>Start a company</h3><p>Company formed, registered office, ID checks and statutory registers.</p><p class="price">£249 one-off</p><a href="https://www.accountapoint-ai.com/onboarding.html">Apply</a></article>
-        <article class="card" data-product="plan_employer"><h3>Pay your people</h3><p>Payslips, HMRC filing and pensions, from one person to hundreds.</p><p class="price">from £2 per payslip</p><a href="https://www.accountapoint-ai.com/onboarding.html">Apply</a></article>
-        <article class="card" data-product="addon_books"><h3>Stay compliant</h3><p>Bookkeeping, VAT, year-end accounts and every deadline tracked.</p><p class="price">from £149 a month</p><a href="https://www.accountapoint-ai.com/onboarding.html">Apply</a></article>
+      <div class="cmp-col on">
+        <div class="cmp-h"><span class="pill p-ok">With Accountapoint</span><b>One point of contact</b></div>
+        <ul class="cmp-list">
+          <li><b>One adviser</b><span>A named person who knows your company and answers for all of it</span></li>
+          <li><b>One portal</b><span>Approvals, payments, deadlines, documents and messages in one login</span></li>
+          <li><b>One invoice</b><span>Every service on a single monthly bill, line by line</span></li>
+          <li><b>One set of data</b><span>Enter a new starter once and payroll, pension, expenses and the ledger all know</span></li>
+          <li><b>One calendar</b><span>Every statutory deadline tracked and prepared before it is due</span></li>
+          <li><b>One payments hub</b><span>Wages, reimbursements and suppliers paid from one approval screen</span></li>
+          <li><b>One card</b><span>A business account and the Accountapoint Visa card, with staff and wage cards for larger teams</span></li>
+        </ul>
       </div>
+    </div>
+  </div>
+</section>
 
-      <h2>Partner offers</h2>
-      <p class="notice" data-disclosure>Some links below are partner links: Accountapoint may earn a commission if you sign up, at no extra cost to you. Each provider decides whether to accept you. We do not give advice on which product is right for you.</p>
-      <div class="grid" data-partners>
-        <p class="muted">Partner offers for insurance, banking, accounting software and funding are coming soon.</p>
+<section class="sec" id="wwd-services">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><p class="eyebrow">What we do</p><h2>Seven services, each one taking a job off your desk.</h2></div>
+      <p class="lede">Here is what each part of the service covers, what you stop doing when we take it on, and why it matters to the business.</p>
+    </div>
+    <div class="wwd">
+      <article class="wwd-item">
+        <figure class="ph" data-label="Formation &amp; company"><div class="grid-fx"></div><img alt="Person signing a document" loading="lazy" data-ph="signing"></figure>
+        <div class="stack ap-s21"><h3>Formation and company secretarial</h3>
+          <p>We form your UK limited company, LLP or PLC, provide the registered office and director service address, verify identities, keep the statutory registers and file every change with Companies House: new directors, share issues, name changes and the annual confirmation statement.</p>
+          <div class="wwd-pair"><div><small>You stop</small><p>Filling in Companies House forms, tracking who owns what, and remembering anniversaries that carry late-filing penalties.</p></div><div><small>Why it matters</small><p>Your company records stay accurate, which is what banks, investors and buyers check first.</p></div></div></div>
+      </article>
+      <article class="wwd-item">
+        <figure class="ph" data-label="Payroll &amp; people"><div class="grid-fx"></div><img alt="Construction crew on a building site" loading="lazy" data-ph="crew"></figure>
+        <div class="stack ap-s21"><h3>Payroll and people</h3>
+          <p>Upload hours or a payroll file in the portal. We calculate gross to net, produce payslips, file Real Time Information to HMRC, run auto-enrolment and send pension contributions, handle statutory pay and do the year end. Rotational shifts, site allowances, overseas workers and mixed contractor status are part of the normal service.</p>
+          <div class="wwd-pair"><div><small>You stop</small><p>Paying per-employee software licences, checking HMRC submissions and uploading pension files by hand.</p></div><div><small>Why it matters</small><p>People are paid correctly and on time, and the judgement calls on employment status go to a person, not a rules engine.</p></div></div></div>
+      </article>
+      <article class="wwd-item">
+        <figure class="ph" data-label="Expenses &amp; spend"><div class="grid-fx"></div><img alt="A printed receipt" loading="lazy" data-ph="receipt"></figure>
+        <div class="stack ap-s21"><h3>Expenses and spend</h3>
+          <p>Staff photograph receipts in the portal and our AI reads the merchant, date, amount and VAT. Claims route for approval, mileage is calculated at HMRC rates, duplicates are flagged, and reimbursement goes out with the next payroll. Corporate cards come with limits you set.</p>
+          <div class="wwd-pair"><div><small>You stop</small><p>Chasing receipts, rekeying claims, guessing mileage and losing VAT you were entitled to reclaim.</p></div><div><small>Why it matters</small><p>Spend is visible as it happens, and every claim is backed by a receipt HMRC would accept.</p></div></div></div>
+      </article>
+      <article class="wwd-item">
+        <figure class="ph" data-label="Accounting &amp; compliance"><div class="grid-fx"></div><img alt="Person pointing at a calculator on a desk" loading="lazy" data-ph="calc"></figure>
+        <div class="stack ap-s21"><h3>Accounting and compliance</h3>
+          <p>Bookkeeping reconciled monthly, VAT returns under Making Tax Digital, management accounts, corporation tax returns and year-end accounts, all prepared from the same live records. Every deadline sits in your compliance calendar with a countdown, and nothing is filed without your approval.</p>
+          <div class="wwd-pair"><div><small>You stop</small><p>The year-end scramble, the shoebox of paperwork, and wondering whether a deadline has been missed.</p></div><div><small>Why it matters</small><p>You see where the business stands each month, not nine months after the year closes.</p></div></div></div>
+      </article>
+      <article class="wwd-item">
+        <figure class="ph" data-label="Banking, payments &amp; funding"><div class="grid-fx"></div><img alt="Card payment being taken on a terminal" loading="lazy" data-ph="card"></figure>
+        <div class="stack ap-s21"><h3>Banking, payments and funding</h3>
+          <p>A business account with the Accountapoint Visa debit card, <span data-offer-text="account_card">£14.99 a month</span>. Businesses with more than 20 employees can add staff cards and, if each employee agrees, pay wages onto a wage card. We also arrange multi-currency accounts and funding using the documents we already hold. Through the portal you approve and send payroll, reimbursements and supplier payments in one place, with two-step approval and rewards on every eligible pound.</p>
+          <div class="wwd-pair"><div><small>You stop</small><p>Re-submitting the same ID and company documents to every provider and keying payments into several banking apps.</p></div><div><small>Why it matters</small><p>Faster access to an account and finance, tighter control of money leaving the business, and points and cashback on spend you were making anyway.</p></div></div></div>
+      </article>
+      <article class="wwd-item">
+        <figure class="ph" data-label="Offshore &amp; international"><div class="grid-fx"></div><img alt="Harbour houses beside the water in Guernsey" loading="lazy" data-ph="guernsey"></figure>
+        <div class="stack ap-s21"><h3>Offshore and international</h3>
+          <p>Guernsey companies through locally licensed providers, multi-country payroll through licensed local partners, and reviews of permanent establishment and social security when staff work abroad. We set out the benefits and the obligations, including economic substance, before you commit.</p>
+          <div class="wwd-pair"><div><small>You stop</small><p>Finding a different adviser for every country and discovering a tax exposure after the fact.</p></div><div><small>Why it matters</small><p>You can win work abroad or protect assets with the obligations understood up front.</p></div></div></div>
+      </article>
+      <article class="wwd-item">
+        <figure class="ph" data-label="Digital &amp; office"><div class="grid-fx"></div><img alt="Founders working together on a laptop" loading="lazy" data-ph="startup"></figure>
+        <div class="stack ap-s21"><h3>Digital and office</h3>
+          <p>Domain, hosting, website build, business email, a dedicated phone number with call routing and voicemail, mail forwarding, CRM and HR software, set up for you and billed on the same invoice.</p>
+          <div class="wwd-pair"><div><small>You stop</small><p>Managing a pile of small subscriptions, each with its own renewal and its own support line.</p></div><div><small>Why it matters</small><p>You look established from day one, and you know exactly what the basics cost.</p></div></div></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><p class="eyebrow">How it simplifies a normal month</p><h2>What a month looks like once we are running it.</h2></div>
+      <p class="lede">This is the rhythm for a typical employer client on monthly payroll. Your part is in the right-hand column: a few approvals on your phone.</p>
+    </div>
+    <div class="month">
+      <div class="mrow mh"><span>When</span><span>What we do</span><span>What you do</span></div>
+      <div class="mrow"><span class="mono">Ongoing</span><span>Read and code receipts, reconcile the bank, flag duplicates and anything unusual</span><span>Staff snap receipts; you approve claims in the portal</span></div>
+      <div class="mrow"><span class="mono">Payroll −5 days</span><span>Take in hours, calculate pay, check variances, flag new starters and overseas workers</span><span>Upload the hours file, or nothing if hours come from your rota</span></div>
+      <div class="mrow"><span class="mono">Payroll −3 days</span><span>Present the run with checks and the payment batch ready to send</span><span>Approve payroll and the payment batch with two-step sign-off</span></div>
+      <div class="mrow"><span class="mono">Pay day</span><span>Pay staff and reimbursements, file RTI to HMRC, send pension contributions, publish payslips</span><span>Nothing. Rewards land in your wallet</span></div>
+      <div class="mrow"><span class="mono">By the 22nd</span><span>Collect PAYE and NI due to HMRC by direct debit</span><span>Nothing</span></div>
+      <div class="mrow"><span class="mono">Quarter end</span><span>Prepare the VAT return from reconciled books</span><span>Review and approve before it is submitted</span></div>
+      <div class="mrow"><span class="mono">Anniversary</span><span>Prepare the confirmation statement from your registers</span><span>Confirm nothing has changed</span></div>
+      <div class="mrow"><span class="mono">Year end</span><span>Accounts, corporation tax return, P60s and P11Ds from records already kept</span><span>Review and sign in the portal</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><p class="eyebrow">Why it is better for the business</p><h2>Eight reasons owners move everything to one point.</h2></div>
+      <p class="lede">Consolidating the back office is not only tidier. It changes how much time, money and risk the administration costs you.</p>
+    </div>
+    <div class="benefits">
+      <div><b>Time back</b><p>The administration becomes a short list of approvals instead of a part-time job.</p></div>
+      <div><b>Nothing missed</b><p>Every statutory deadline is tracked and prepared ahead of time, so late-filing penalties stop being a risk you manage yourself.</p></div>
+      <div><b>One version of the truth</b><p>Payroll, expenses, banking and the ledger share one set of data, so the numbers agree with each other.</p></div>
+      <div><b>Costs that scale with you</b><p><span data-offer-text="payroll_payslip">£2 per wage slip</span> and clear monthly prices. No per-seat licences or plan setup fees that punish growth.</p></div>
+      <div><b>Control of cash</b><p>All payments leave through one approval screen with two-step sign-off and a full audit trail.</p></div>
+      <div><b>Rewards on normal spend</b><p>Points and cashback on eligible payments you would be making anyway.</p></div>
+      <div><b>Expert judgement</b><p>Employment status, overseas working and structuring questions go to qualified people, not a help centre.</p></div>
+      <div><b>Ready to grow</b><p>New staff, new countries, new companies or a sale: the records and the relationships are already in place.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+    <div class="grid-2 ap-s31">
+      <div class="stack ap-s32">
+        <p class="eyebrow">Who it is for</p>
+        <h2>Built for owner-managed businesses.</h2>
+        <div class="who">
+          <div><b>New companies</b><span>Formed, banked, registered and online in one go.</span></div>
+          <div><b>Growing employers</b><span>From the first hire to a few hundred staff on payroll.</span></div>
+          <div><b>Site-based and shift crews</b><span>Rotations, allowances and mixed contractor status handled properly.</span></div>
+          <div><b>Businesses working abroad</b><span>Staff sent overseas, foreign payroll and international structures.</span></div>
+          <div><b>Accountancy practices</b><span>Resell every service under your own brand and keep 85% of the profit.</span></div>
+        </div>
       </div>
-    </section>
+      <div class="stack ap-s32">
+        <p class="eyebrow">Getting started</p>
+        <h2>Four steps to switch over.</h2>
+        <div class="steps light">
+          <div><span class="n">01</span><p><b>Tell us what you have</b><span>A short call or the AI setup advisor. We list what you use today and what it costs.</span></p></div>
+          <div><span class="n">02</span><p><b>Get one price</b><span>A single monthly figure for everything you move across, before you commit.</span></p></div>
+          <div><span class="n">03</span><p><b>We do the switch</b><span>We move payroll year-to-date figures, ledgers, documents and bank connections ourselves.</span></p></div>
+          <div><span class="n">04</span><p><b>Run it from the portal</b><span>Approvals, payments, deadlines and rewards in one place from the first month.</span></p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
 
-    <section id="privacy" class="wrap small-print">
-      <h2>How we use your messages</h2>
-      <p>What you type to the concierge is sent to our AI provider (Anthropic) through our own server to produce a reply, and the conversation is kept in this browser tab only. If you ask us to contact you, we store the details you type so an adviser can reply. When you click a partner link we record which partner and when, but not your IP address, and set no cookies. Payments are taken by Stripe on its own secure page; we never see your card details. See the full <a href="https://www.accountapoint-ai.com/privacy.html">privacy notice</a>.</p>
-    </section>
-  </main>
+<!-- PARTNERS -->
+<section class="sec" id="partners">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><p class="eyebrow">What sits behind the service</p><h2>Specialist providers, one account.</h2></div>
+      <p class="lede">Your clients deal with you, and you deal with us. Behind that sits a network of regulated and licensed providers for banking, payments, software and more.</p>
+    </div>
+    <div class="pfilter" id="pFilter"></div>
+    <div class="pdir" id="pDir"></div>
+    <div class="row ap-s33"><button class="btn btn-s btn-sm" type="button" id="pMore">Show everything</button></div>
+    <p class="note">Payments, accounts and cards are provided through a regulated payment provider. Funding and credit insurance are provided by regulated third parties who make their own acceptance decisions. Accountapoint is not a bank, a lender or an insurer. Google Workspace is a trademark of Google LLC.</p>
+  </div>
+</section>
 
-  <footer class="wrap foot">
-    <p>Accountapoint Corporate Services Ltd, registered in Scotland, company number SC902004. Registered office: 24 York Street, Ayr KA8 8AZ. Insurance, banking, payments and funding are provided by third parties, who are responsible for their own products and acceptance decisions. Nothing on this page is legal, tax or financial advice. <a href="mailto:info@accountapoint-ai.com">info@accountapoint-ai.com</a></p>
-  </footer>
-</body>
-</html>
+<section class="sec" id="full-list">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><p class="eyebrow">The full list</p><h2>Every service, by area.</h2></div>
+      <p class="lede">For when you want the detail. Pick an area to see everything underneath it.</p>
+    </div>
+    <div class="tabs" role="tablist" id="svcTabs"></div>
+    <div class="card" id="svcPanel"></div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap ap-s25">
+    <p class="eyebrow">Questions owners ask</p>
+    <h2 class="ap-s26">Before you move anything.</h2>
+    <div class="faq">
+      <details><summary>Do I have to move everything at once?</summary><p>No. Most clients start with one or two services, often payroll or formation, and add the rest when renewals come up. Each service can be switched on or off from the portal.</p></details>
+      <details><summary>Do you replace the accountant?</summary><p>No. We sell only through accountants. The accountant keeps the client relationship and the advice; we do the operational work behind them.</p></details>
+      <details><summary>How do payments through the portal work?</summary><p>You upload or approve a payment batch, confirm it with a second step, and the payments are sent through a regulated payment provider. You can see each batch move from approved to paid, and rewards are credited when it settles.</p></details>
+      <details><summary>How do points and cashback work?</summary><p>Every eligible pound paid through the portal earns 3 reward points, plus 3% cashback (rates subject to confirmation). Tax payments to HMRC are excluded. Rewards appear in your wallet when a payment settles; cashback can be taken off your next invoice.</p></details>
+      <details><summary>Who can see and approve what?</summary><p>You choose. Directors approve payroll, filings and payments; finance staff approve expenses; employees submit claims. Every action is recorded in the audit log.</p></details>
+      <details><summary>Is there a minimum term?</summary><p>Payroll has no minimum term and no setup fee. If you leave, your records and documents are yours to take with you.</p></details>
+    </div>
+    <div class="row ap-s34"><a class="btn btn-p" href="#programme">Become a reseller</a><a class="btn btn-s" href="/onboarding.html">Get started</a></div>
+  </div>
+</section>
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="fgrid">
+      <div>
+        <a class="brand" href="#top"><svg width="34" height="34" viewBox="0 0 64 64" aria-hidden="true"><path d="M8 52 C18 24, 30 12, 52 10" stroke="#7E9BB4" stroke-width="5.5" fill="none" stroke-linecap="round"/><path d="M14 54 L30 16 L46 54 L38 54 L30 34 L22 54 Z" fill="#fff"/><rect x="24" y="42" width="12" height="5.5" fill="#fff"/><circle cx="52" cy="14" r="7" fill="#3FA9E8"/></svg><b>Accounta<span>point</span></b></a>
+        <p class="ap-s35">Corporate Services Ltd. The white-label back office for accountants.</p>
+      </div>
+      <div><h4>Resellers</h4><a href="#programme">Reseller programme</a><a href="#sample">Sample reseller site</a><a href="#checkout">Checkout</a><a href="#card">The Accountapoint card</a><a href="#pricing">Pricing</a></div>
+      <div><h4>Services</h4><a href="#what-we-do">What we do</a><a href="#platform">Client portal</a><a href="#rewards">Rewards</a><a href="#partners">Providers</a><a href="#contact">Talk to us</a><a href="/accountants.html">For accountants</a><a href="/business-tools.html">Business tools</a><a href="/insurance-credit.html">Insurance and credit</a><a href="/blog/">Blog</a><a href="/portal.html">Client login</a></div>
+      <div><h4>Contact</h4><span class="mono ap-s36">info@accountapoint-ai.com</span></div>
+    </div>
+    <p class="fbot"><a href="privacy.html">Privacy notice</a> · Accountapoint Corporate Services Ltd, registered in Scotland, company number SC902004. Registered office: 24 York Street, Ayr KA8 8AZ. Formation, filing, payroll, banking, funding and insurance services are subject to law, due diligence and third-party acceptance. Banking, funding and credit insurance are provided by regulated third parties who make their own acceptance decisions. Payments, business accounts and cards are provided through a regulated payment provider. Staff and wage cards are available to businesses with more than 20 employees, and wages are paid onto a card only with each employee's agreement. Services in Guernsey are delivered through locally licensed providers. Acquisition terms are indicative and individually negotiated. Nothing on this site is legal, tax or financial advice.</p>
+  </div>
+</footer>
+
+<div class="scrim" id="siteSearch" hidden><div class="dialog cmd" role="dialog" aria-label="Search the site"><input id="ssIn" class="field" placeholder="Search services, pages and partners…" aria-label="Search the site" autocomplete="off"><ul id="ssList" role="listbox"></ul><div class="ss-foot"><span>↑ ↓ to move · Enter to open · Esc to close</span><span id="ssCount"></span></div></div></div>
+<div class="scrim" id="interest" hidden><div class="dialog" role="dialog" aria-modal="true" aria-labelledby="inT">
+  <div class="dialog-h"><div><span class="pill p-warn">Working on set up</span><h3 id="inT" class="ap-s1">We are setting this up</h3></div><button class="fbtn" type="button" data-in-close aria-label="Close">Close</button></div>
+  <form class="dialog-b stack ap-s5" id="inForm" name="interest" action="/onboarding.html" method="get" novalidate>
+    <input type="hidden" name="form-name" value="interest"><input type="hidden" name="topic" id="inTopic">
+    <p class="muted" id="inMsg">Leave your email and we will get in touch when it opens.</p>
+    <div><label class="si-l" for="inName">Name</label><input class="field" id="inName" name="name" autocomplete="name"></div>
+    <div><label class="si-l" for="inEmail">Email</label><input class="field" id="inEmail" name="email" type="email" autocomplete="email" required></div>
+    <div><label class="si-l" for="inCo">Practice or company <span class="muted">(optional)</span></label><input class="field" id="inCo" name="company" autocomplete="organization"></div>
+    <label class="agree" for="inAgree"><input type="checkbox" id="inAgree" name="consent" required> <span>I agree to Accountapoint contacting me about this enquiry. See our <a href="privacy.html">privacy notice</a>.</span></label>
+    <p class="small ap-s37" id="inErr" aria-live="polite"></p>
+    <button class="btn btn-p" type="submit">Notify me</button>
+    <p class="small muted">We only use your details to contact you about this. Nothing is charged and nothing is ordered.</p>
+  </form>
+  <div class="dialog-b stack ap-s21" id="inDone" hidden></div>
+</div></div>
+<div class="consent" id="consent" role="region" aria-label="Privacy notice" hidden><span>The public pages set no cookies and have no advertising or analytics trackers. Signing in to the portal sets cookies that keep you signed in. This device remembers your light or dark choice and your recent chat messages. <a href="privacy.html">Privacy notice</a></span><button type="button" id="consentOk">Understood</button></div>
+<div id="toasts" aria-live="polite"></div>
+
+<script src="maya.js"></script>
+<script src="offer.js"></script>
+<script src="app.js"></script>
+
+</body></html>

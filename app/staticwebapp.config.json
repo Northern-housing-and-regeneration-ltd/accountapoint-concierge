@@ -1,13 +1,20 @@
 {
-  "navigationFallback": {
-    "rewrite": "/index.html",
-    "exclude": ["/api/*", "/*.css", "/*.js", "/*.svg"]
-  },
+  "routes": [
+    { "route": "/portal.html", "redirect": "https://happy-coast-063a0dc10.4.azurestaticapps.net/portal.html", "statusCode": 302 },
+    { "route": "/portal", "redirect": "https://happy-coast-063a0dc10.4.azurestaticapps.net/portal.html", "statusCode": 302 },
+    { "route": "/onboarding.html", "redirect": "https://happy-coast-063a0dc10.4.azurestaticapps.net/onboarding.html", "statusCode": 302 },
+    { "route": "/onboarding", "redirect": "https://happy-coast-063a0dc10.4.azurestaticapps.net/onboarding.html", "statusCode": 302 },
+    { "route": "/business-tools", "redirect": "/business-tools.html", "statusCode": 301 },
+    { "route": "/go/*", "redirect": "/", "statusCode": 302 }
+  ],
   "platform": { "apiRuntime": "node:20" },
   "globalHeaders": {
-    "Content-Security-Policy": "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; form-action 'self'; frame-ancestors 'none'; base-uri 'self'",
+    "Content-Security-Policy": "default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; media-src 'self' blob:; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self' https://happy-coast-063a0dc10.4.azurestaticapps.net; object-src 'none'",
+    "Strict-Transport-Security": "max-age=31536000; includeSubDomains",
     "X-Content-Type-Options": "nosniff",
+    "X-Frame-Options": "DENY",
     "Referrer-Policy": "strict-origin-when-cross-origin",
-    "Permissions-Policy": "camera=(), microphone=(), geolocation=()"
-  }
+    "Permissions-Policy": "camera=(), microphone=(), geolocation=(), payment=()"
+  },
+  "mimeTypes": { ".woff2": "font/woff2", ".webp": "image/webp" }
 }

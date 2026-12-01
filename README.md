@@ -1,8 +1,13 @@
-# Accountapoint concierge
+# Accountapoint website (new) and concierge
 
-An AI concierge and partner-offers page for Accountapoint, built as its own Azure Static Web App
-so it can never touch the main site (accountapoint-website). **Never deploy this repo to the main site's
-Static Web App** — republishing that app without its original `api` folder would remove Maya, the forms and the portal.
+The public website for accountapoint-ai.com, copied page for page from the live site on 1 Dec 2026, with a subtle
+galaxy finish (`app/css/galaxy.css`, dark by default), Maya upgraded to the Claude concierge, partner links,
+Stripe checkout and HubSpot leads. It runs on its own Static Web App, **accountapoint-concierge**.
+
+**The client portal and sign-up stay on the original Static Web App (accountapoint-website)**, whose back-end source
+is lost: `/portal.html` and `/onboarding.html` redirect there (`app/staticwebapp.config.json`), and the price feed
+is read from it (`LEGACY_ORIGIN`). **Never deploy this repo to accountapoint-website** — republishing that app
+without its original `api` folder would delete the portal and sign-up back end.
 
 - `app/` — the Business tools page (chat widget, own services, partner offers). No cookies, no trackers.
 - `api/` — Azure Functions (Node 20):
@@ -12,6 +17,9 @@ Static Web App** — republishing that app without its original `api` folder wou
   - `GET /api/products` — which of our own services can be paid for online right now
   - `GET /api/pay/{product}` — starts Stripe Checkout (hosted by Stripe; card details never reach us)
   - `POST /api/stripe-webhook` — records paid sales and failed subscription payments, and marks the buyer as a customer in HubSpot
+  - `POST /api/maya/chat` — Maya on the main pages, answered by the concierge (no voice)
+  - `POST /api/capture` — the site's interest and contact forms, saved as leads (table, HubSpot, webhook)
+  - `GET /api/offer` — the price list, read from the original back end
   - `GET /api/health` — uptime check
 - `tests/` — tests using a scripted stand-in for Claude, so they cost nothing: `cd api && npm install && npm test`
 

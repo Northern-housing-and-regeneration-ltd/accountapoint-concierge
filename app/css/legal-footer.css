@@ -1,0 +1,6 @@
+/* Company details shown on every page (CSP: external stylesheet only). Dark panel, light text, fixed contrast. Bottom padding keeps the links clear of the floating chat button on phones. */
+.legal-foot{background:#0F1E2B;color:#E8EEF4;padding:20px 16px;font:14px/1.6 'IBM Plex Sans',system-ui,-apple-system,'Segoe UI',sans-serif;text-align:center}
+.legal-foot p{margin:0 auto;max-width:960px}
+.legal-foot a{color:#9CC7EC;text-decoration:underline}
+.legal-foot a:hover,.legal-foot a:focus{color:#FFFFFF}
+@media (max-width:640px){.legal-foot{padding-bottom:92px}}
